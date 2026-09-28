@@ -56,6 +56,9 @@ article {
 	background: #ffffff08;
 	box-shadow: inset 0 0 var(--main-margin) #ffffff08, 0 0 var(--main-margin) #1114;
 	transition: var(--main-tr);
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var(--main-margin-half);
 }
 
 article:hover {
@@ -66,4 +69,17 @@ article:hover {
 article:active {
 	opacity: .75;
 	scale: 1;
+}
+
+article>div {
+	height: 100%;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+article img {
+	height: 40px;
+	width: 40px;
 }

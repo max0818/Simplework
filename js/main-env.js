@@ -5,17 +5,18 @@ class ListManager {
 		const item = document.createElement('a');
 		item.innerHTML = `
 			<article>
+				<div><img src="${this.getHref(title) + '/icon.png'}" alt="a"></div>
 				<h3>${title}</h3>
 			</article>
 		`;
 
-		item.href = this.getHref(title);
+		item.href = this.getHref(title) + '/main.html';
 
 		toolList.appendChild(item);
 	}
 
 	static getHref(title) {
-		return 'tools/' + title + '/main.html';
+		return 'tools/' + title;
 	}
 }
 
