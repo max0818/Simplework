@@ -1,0 +1,63 @@
+document.oncontextmenu = e => e.preventDefault();
+
+class Main {
+	static debugMode = false;
+	static debugCounter = 0;
+
+	static save(key, string) {
+		localStorage.setItem(key, string);
+	}
+
+	static load(key) {
+		return localStorage.getItem(key);
+	}
+
+	static setDebugMode(on = false) {
+		this.debugMode = on;
+	}
+}
+
+class Log {
+	static send(msg) {
+		if (!Main.debugMode || !msg) return;
+
+		const logMsg = `(DEBUG) [${this.getCount()}] [${this.getTime()}] ${msg}`;
+
+		console.log(logMsg);
+		return logMsg;
+	}
+
+	static getTime() {
+		const d = new Date();
+
+		const h = this.autoFormat(d.getHours());
+		const m = this.autoFormat(d.getMinutes());
+		const s = this.autoFormat(d.getSeconds());
+		const ms = this.autoFormatMs(d.getMilliseconds());
+
+		return `${h}:${m}:${s}.${ms}`;
+	}
+
+	static autoFormat(num) {
+		return (num + '').padStart(2, '0');
+	}
+	
+	static autoFormatMs(ms) {
+		return (ms + '').padStart(3, '0');
+	}
+
+	static getCount() {
+		const count = Main.debugCounter;
+		++Main.debugCounter;
+
+		return this.autoFormatCounter(count);
+	}
+
+	static autoFormatCounter(count) {
+		return (count + '').padStart(4, '0');
+	}
+}
+
+Main.setDebugMode(true);
+
+function log(msg) {Log.send(msg)}

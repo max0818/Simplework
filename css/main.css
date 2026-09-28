@@ -1,0 +1,23 @@
+body,
+html {
+	margin: 0;
+	height: 100%;
+	overflow: hidden;
+	background: var(--main-bg);
+	color: var(--main-color);
+}
+
+:root {
+	font-family: var(--main-font);
+
+	--main-font: Arial;
+
+	--main-bg: #222;
+	--main-bg-alt: #444;
+
+	--main-color: #fff;
+	--main-color-alt: #aaa;
+
+
+	--main-tr: .125s all;
+}
