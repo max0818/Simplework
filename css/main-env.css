@@ -1,0 +1,69 @@
+/* Главное */
+
+:root {
+	user-select: none;
+}
+
+section {
+	height: 100vh;
+	width: 100vw;
+}
+
+/* Верхняя панель */
+
+header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: calc(100vw - 15px);
+	z-index: 1;
+}
+
+h2 {
+	margin-left: var(--main-margin);
+}
+
+/* Содержимое */
+
+main {
+	height: 100%;
+	width: 100%;
+	overflow-x: hidden;
+	overflow-y: scroll;
+}
+
+main>div {
+	padding: var(--main-margin) var(--main-margin-half);
+	padding-top: calc(var(--main-margin) + 75px);
+	display: flex;
+	flex-direction: column;
+	gap: var(--main-margin-half);
+}
+
+/* Пункты списка */
+
+a {
+	color: var(--main-color);
+	text-decoration: none;
+}
+
+article {
+	width: 100%;
+	padding: var(--main-margin-half) var(--main-margin);
+	box-sizing: border-box;
+	cursor: pointer;
+	border-radius: var(--main-margin-half);
+	background: #ffffff08;
+	box-shadow: inset 0 0 var(--main-margin) #ffffff08, 0 0 var(--main-margin) #1114;
+	transition: var(--main-tr);
+}
+
+article:hover {
+	background: var(--main-bg-alt);
+	scale: 1.01;
+}
+
+article:active {
+	opacity: .75;
+	scale: 1;
+}

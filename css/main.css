@@ -14,10 +14,27 @@ html {
 
 	--main-bg: #222;
 	--main-bg-alt: #444;
+	--main-bg-alt2: #777;
 
 	--main-color: #fff;
 	--main-color-alt: #aaa;
 
+	--main-margin: 20px;
+	--main-margin-half: calc(var(--main-margin) * .5);
 
 	--main-tr: .125s all;
+}
+
+::-webkit-scrollbar {
+	background: var(--main-bg-alt);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--main-bg-alt2);
+}
+
+.glass {
+	backdrop-filter: blur(67px);
+	background: #ffffff08;
+	box-shadow: inset 0 0 var(--main-margin) #ffffff08, 0 0 var(--main-margin) #1114;
 }
