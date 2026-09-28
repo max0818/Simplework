@@ -63,7 +63,7 @@ article {
 
 article:hover {
 	background: var(--main-bg-alt);
-	scale: 1.01;
+	scale: 1.005;
 }
 
 article:active {
