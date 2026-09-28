@@ -5,7 +5,7 @@ class ListManager {
 		const item = document.createElement('a');
 		item.innerHTML = `
 			<article>
-				<div><img src="${this.getHref(title) + '/icon.png'}" alt="a"></div>
+				<div><img src="${this.getHref(title) + '/icon.png'}" alt="${title}"></div>
 				<h3>${title}</h3>
 			</article>
 		`;
