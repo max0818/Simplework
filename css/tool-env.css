@@ -76,6 +76,42 @@ article {
 	grid-template-columns: 1fr max-content;
 }
 
+article>div {
+	height: 100%;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: var(--main-margin-half);
+}
+
+article button {
+	height: 32px;
+	width: 32px;
+	font-size: 12px;
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: none;
+	border: 1px solid #fff;
+	opacity: 0;
+	cursor: pointer;
+	transition: var(--main-tr);
+}
+
+article:hover button {
+	opacity: 1;
+}
+
+article button:hover {
+	background: var(--main-color);
+}
+
+article button:hover:active {
+	opacity: .75;
+}
+
 /* Управление */
 
 .controls {

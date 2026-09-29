@@ -85,10 +85,20 @@ class ItemList {
 		this.item = document.createElement('article');
 		this.item.innerHTML = `
 			<h3>${this.title}</h3>
-			<div class="item-options"></div>
+			<div class="item-options">
+				<button>📌</button>
+				<button title="Переименовать">✏️</button>
+				<button title="Экспорт">📤</button>
+				<button title="Удалить">🗑️</button>
+			</div>
 		`;
 
-		this.itemOptions
+		const buttons = this.item.querySelectorAll('button');
+
+		this.pinBtn = buttons[0];
+		this.renameBtn = buttons[1];
+		this.exportBtn = buttons[2];
+		this.removeBtn = buttons[3];
 
 		if (this.p) ToolManager.pinedList.appendChild(this.item);
 		else ToolManager.itemList.appendChild(this.item);
