@@ -25,7 +25,8 @@ header img {
 /* Содержимое */
 
 main>div {
-	padding: calc(var(--main-margin) + 75px) var(--main-margin-half);
+	padding: calc(var(--main-margin) + var(--header-height)) var(--main-margin-half);
+	gap: var(--main-margin);
 }
 
 main>div>div {
@@ -41,7 +42,7 @@ main>div>div {
 
 #pined-list::before {
 	position: sticky;
-	top: 70px;
+	top: var(--header-height);
 	content: 'Закреплённые';
 	font-weight: 550;
 	backdrop-filter: blur(75px);
@@ -50,22 +51,23 @@ main>div>div {
 }
 
 #pined-list:empty,
-#pined-list:empty::after {
+#pined-list:empty::before {
 	display: none;
 }
 
-#item-list::after {
+#item-list::before {
 	content: 'Список пуст. Нажмите на "+", чтобы создать пункт';
 	text-align: center;
-	opacity: 0;
+	opacity: .5;
+	display: none;
 }
 
 #pined-list:has(+ #item-list:empty) {
 	border-color: #0000;
 }
 
-#pined-list:empty + #item-list:empty::after {
-	opacity: .5;
+#pined-list:empty + #item-list:empty::before {
+	display: block;
 }
 
 /* Пункты списка */
