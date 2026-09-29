@@ -1,27 +1,11 @@
-/* Главное */
-
-:root {
-	user-select: none;
-}
-
-section {
-	height: 100vh;
-	width: 100vw;
-}
-
 /* Верхняя панель */
 
 header {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: calc(100vw - var(--scroll-width));
 	display: grid;
 	grid-template-columns: max-content 1fr;
 	gap: var(--main-margin-half);
 	box-sizing: border-box;
 	padding-left: var(--main-margin);
-	z-index: 2;
 }
 
 header>div {
@@ -40,18 +24,8 @@ header img {
 
 /* Содержимое */
 
-main {
-	height: 100%;
-	width: 100%;
-	overflow-x: hidden;
-	overflow-y: scroll;
-}
-
 main>div {
 	padding: calc(var(--main-margin) + 75px) var(--main-margin-half);
-	display: flex;
-	flex-direction: column;
-	gap: var(--main-margin);
 }
 
 main>div>div {
@@ -96,31 +70,8 @@ main>div>div {
 
 /* Пункты списка */
 
-a {
-	color: var(--main-color);
-	text-decoration: none;
-}
-
 article {
-	width: 100%;
-	padding: var(--main-margin-half) var(--main-margin);
-	box-sizing: border-box;
-	cursor: pointer;
-	border-radius: var(--main-margin-half);
-	background: #ffffff08;
-	box-shadow: inset 0 0 var(--main-margin) #ffffff08, 0 0 var(--main-margin) #1114;
-	transition: var(--main-tr);
-	display: grid;
 	grid-template-columns: 1fr max-content;
-}
-
-article:hover {
-	background: var(--main-bg-alt);
-}
-
-article:active {
-	opacity: .75;
-	scale: 1;
 }
 
 /* Управление */

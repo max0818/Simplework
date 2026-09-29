@@ -40,7 +40,7 @@ class ToolManager {
 
 	static getIcon() {
 		const link = document.querySelector('link[rel="icon"]');
-		return link.href;
+		return link ? link.href : '';
 	}
 
 	static initControls() {
@@ -69,7 +69,7 @@ class ToolManager {
 }
 
 class ItemList {
-	constructor(title, p = false) {
+	constructor(title, p = false) { // p - временно
 		if (!title) return;
 
 		this.title = title;
