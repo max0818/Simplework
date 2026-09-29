@@ -24,13 +24,13 @@ class ToolManager {
 			</header>
 			<main>
 				<div>
-					<div id="pined"></div>
+					<div id="pined-list"></div>
 					<div id="item-list"></div>
 				</div>
 			</main>
 		`;
 
-		this.pined = temp.querySelector('#pined');
+		this.pinedList = temp.querySelector('#pined-list');
 		this.itemList = temp.querySelector('#item-list');
 
 		document.body.appendChild(temp);
@@ -85,10 +85,12 @@ class ItemList {
 		this.item = document.createElement('article');
 		this.item.innerHTML = `
 			<h3>${this.title}</h3>
-			<div></div>
+			<div class="item-options"></div>
 		`;
 
-		if (this.p) ToolManager.pined.appendChild(this.item);
+		this.itemOptions
+
+		if (this.p) ToolManager.pinedList.appendChild(this.item);
 		else ToolManager.itemList.appendChild(this.item);
 
 		log(`Пункт "${this.title}" был добавлен`);
@@ -101,8 +103,14 @@ class ItemModal {
 
 ToolManager.init();
 
-//ToolManager.add('67', true);
+ToolManager.add('67', true);
+ToolManager.add('67', true);
+ToolManager.add('67', true);
+ToolManager.add('67', true);
 ToolManager.add('67', true);
 
-//ToolManager.add('67');
-//ToolManager.add('67');
+ToolManager.add('67');
+ToolManager.add('67');
+ToolManager.add('67');
+ToolManager.add('67');
+ToolManager.add('67');

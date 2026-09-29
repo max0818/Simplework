@@ -21,7 +21,7 @@ header {
 	gap: var(--main-margin-half);
 	box-sizing: border-box;
 	padding-left: var(--main-margin);
-	z-index: 1;
+	z-index: 2;
 }
 
 header>div {
@@ -60,18 +60,23 @@ main>div>div {
 	gap: var(--main-margin-half);
 }
 
-#pined {
+#pined-list {
 	border-bottom: 1px solid #fff3;
 	padding-bottom: var(--main-margin);
 }
 
-#pined::before {
+#pined-list::before {
+	position: sticky;
+	top: 70px;
 	content: 'Закреплённые';
 	font-weight: 550;
+	backdrop-filter: blur(75px);
+	padding: var(--main-margin-half) 0;
+	z-index: 1;
 }
 
-#pined:empty,
-#pined:empty::after {
+#pined-list:empty,
+#pined-list:empty::after {
 	display: none;
 }
 
@@ -81,11 +86,11 @@ main>div>div {
 	opacity: 0;
 }
 
-#pined:has(+ #item-list:empty) {
+#pined-list:has(+ #item-list:empty) {
 	border-color: #0000;
 }
 
-#pined:empty + #item-list:empty::after {
+#pined-list:empty + #item-list:empty::after {
 	opacity: .5;
 }
 
@@ -111,7 +116,6 @@ article {
 
 article:hover {
 	background: var(--main-bg-alt);
-	scale: 1.005;
 }
 
 article:active {
