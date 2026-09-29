@@ -63,17 +63,17 @@ class ToolManager {
 		log('Управление инициализировано');
 	}
 
-	static add(title, p = false) {
-		new ItemList(title, p);
+	static add(title) {
+		new ItemList(title);
 	}
 }
 
 class ItemList {
-	constructor(title, p = false) { // p - временно
+	constructor(title) {
 		if (!title) return;
 
+		this.pin = false;
 		this.title = title;
-		this.p = p;
 		this.createItem();
 	}
 
@@ -84,7 +84,7 @@ class ItemList {
 
 		this.item = document.createElement('article');
 		this.item.innerHTML = `
-			<h3>${this.title}</h3>
+			<h3>${Main.escapeHTML(this.title)}</h3>
 			<div class="item-options">
 				<button>📌</button>
 				<button title="Переименовать">✏️</button>
@@ -100,10 +100,37 @@ class ItemList {
 		this.exportBtn = buttons[2];
 		this.removeBtn = buttons[3];
 
-		if (this.p) ToolManager.pinedList.appendChild(this.item);
-		else ToolManager.itemList.appendChild(this.item);
+		this.pinBtn.onclick = () => this.changePinItem();
+		this.renameBtn.onclick = () => this.renameItem();
+		this.exportBtn.onclick = () => this.exportItem();
+		this.removeBtn.onclick = () => this.removeItem();
+
+		ToolManager.itemList.appendChild(this.item);
 
 		log(`Пункт "${this.title}" был добавлен`);
+	}
+
+	changePinItem() {
+		log(`Вызов changePinItem для "${this.title}"`);
+
+		this.pin = !this.pin;
+
+		if (this.pin) ToolManager.pinedList.appendChild(this.item);
+		else ToolManager.itemList.appendChild(this.item);
+	}
+
+	renameItem() {
+		alert('WIP');
+	}
+
+	exportItem() {
+		alert('WIP');
+	}
+
+	removeItem() {
+		log(`Удаление пункта "${this.title}"`);
+
+		this.item.remove();
 	}
 }
 
@@ -113,14 +140,5 @@ class ItemModal {
 
 ToolManager.init();
 
-ToolManager.add('67', true);
-ToolManager.add('67', true);
-ToolManager.add('67', true);
-ToolManager.add('67', true);
-ToolManager.add('67', true);
-
 ToolManager.add('67');
-ToolManager.add('67');
-ToolManager.add('67');
-ToolManager.add('67');
-ToolManager.add('67');
+ToolManager.add('89');

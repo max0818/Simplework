@@ -1,3 +1,9 @@
+@media (hover: none) {
+	article button {
+		opacity: 1;
+	}
+}
+
 /* Верхняя панель */
 
 header {
@@ -134,7 +140,7 @@ article button:hover:active {
 	border: none;
 	cursor: pointer;
 	box-shadow: 0 0 14px #1114;
-	background: var(--main-bg-alt2);
+	background: var(--main-bg-alt);
 	color: var(--main-color);
 	transition: var(--main-tr);
 }

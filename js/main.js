@@ -15,6 +15,21 @@ class Main {
 	static setDebugMode(on = false) {
 		this.debugMode = on;
 	}
+
+	static escapeHTML(string) {
+		const temp = {
+			'&': '&amp;',
+			'<': '&lt;',
+			'>': '&gt;',
+			'"': '&quot;',
+			"'": '&#x27;',
+			'/': '&#x2F;',
+			'`': '&#x60;',
+			'=': '&#x3D;'
+		};
+
+		return String(string).replace(/[&<>"'`=\/]/g, ch => temp[ch]);
+	}
 }
 
 class Log {
