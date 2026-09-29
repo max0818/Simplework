@@ -1,0 +1,158 @@
+/* Главное */
+
+:root {
+	user-select: none;
+}
+
+section {
+	height: 100vh;
+	width: 100vw;
+}
+
+/* Верхняя панель */
+
+header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: calc(100vw - var(--scroll-width));
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var(--main-margin-half);
+	box-sizing: border-box;
+	padding-left: var(--main-margin);
+	z-index: 1;
+}
+
+header>div {
+	height: 100%;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+header img {
+	height: 40px;
+	width: 40px;
+	pointer-events: none;
+}
+
+/* Содержимое */
+
+main {
+	height: 100%;
+	width: 100%;
+	overflow-x: hidden;
+	overflow-y: scroll;
+}
+
+main>div {
+	padding: calc(var(--main-margin) + 75px) var(--main-margin-half);
+	display: flex;
+	flex-direction: column;
+	gap: var(--main-margin);
+}
+
+main>div>div {
+	display: flex;
+	flex-direction: column;
+	gap: var(--main-margin-half);
+}
+
+#pined {
+	border-bottom: 1px solid #fff3;
+	padding-bottom: var(--main-margin);
+}
+
+#pined::before {
+	content: 'Закреплённые';
+	font-weight: 550;
+}
+
+#pined:empty,
+#pined:empty::after {
+	display: none;
+}
+
+#item-list::after {
+	content: 'Список пуст. Нажмите на "+", чтобы создать пункт';
+	text-align: center;
+	opacity: 0;
+}
+
+#pined:has(+ #item-list:empty) {
+	border-color: #0000;
+}
+
+#pined:empty + #item-list:empty::after {
+	opacity: .5;
+}
+
+/* Пункты списка */
+
+a {
+	color: var(--main-color);
+	text-decoration: none;
+}
+
+article {
+	width: 100%;
+	padding: var(--main-margin-half) var(--main-margin);
+	box-sizing: border-box;
+	cursor: pointer;
+	border-radius: var(--main-margin-half);
+	background: #ffffff08;
+	box-shadow: inset 0 0 var(--main-margin) #ffffff08, 0 0 var(--main-margin) #1114;
+	transition: var(--main-tr);
+	display: grid;
+	grid-template-columns: 1fr max-content;
+}
+
+article:hover {
+	background: var(--main-bg-alt);
+	scale: 1.005;
+}
+
+article:active {
+	opacity: .75;
+	scale: 1;
+}
+
+/* Управление */
+
+.controls {
+	position: fixed;
+	bottom: var(--main-margin);
+	right: calc(var(--main-margin) + var(--scroll-width));
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: var(--main-margin-half);
+}
+
+.controls button {
+	height: 35px;
+	width: 35px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 50%;
+	border: none;
+	cursor: pointer;
+	box-shadow: 0 0 14px #1114;
+	background: var(--main-bg-alt2);
+	color: var(--main-color);
+	transition: var(--main-tr);
+}
+
+.controls button:hover:active {
+	background: var(--main-bg-alt);
+	scale: .99;
+}
+
+.controls button:last-child {
+	height: 50px;
+	width: 50px;
+	font-size: 25px;
+}
