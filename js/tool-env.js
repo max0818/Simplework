@@ -140,5 +140,5 @@ class ItemModal {
 
 ToolManager.init();
 
-ToolManager.add('67');
+ToolManager.add('67'.repeat(100));
 ToolManager.add('89');
