@@ -19,8 +19,10 @@ class ToolManager {
 		const temp = document.createElement('section');
 		temp.innerHTML = `
 			<header class="glass">
-				<div><img src="${this.getIcon()}" alt="${document.title}"></div>
-				<h2>${document.title}</h2>
+				<span>
+					<div><img src="${this.getIcon()}" alt="${document.title}"></div>
+					<h2>${document.title}</h2>
+				</span>
 			</header>
 			<main>
 				<div>
@@ -30,8 +32,14 @@ class ToolManager {
 			</main>
 		`;
 
+		const about = temp.querySelector('span');
 		this.pinedList = temp.querySelector('#pined-list');
 		this.itemList = temp.querySelector('#item-list');
+
+		about.onclick = () => alert(`
+${document.title}
+
+© ${new Date().getFullYear()} max0818`);
 
 		document.body.appendChild(temp);
 
@@ -140,5 +148,5 @@ class ItemModal {
 
 ToolManager.init();
 
-ToolManager.add('67'.repeat(100));
+ToolManager.add('67');
 ToolManager.add('89');

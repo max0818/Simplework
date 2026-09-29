@@ -1,4 +1,11 @@
+const about = document.querySelector('h2');
 const toolList = document.getElementById('tool-list');
+
+about.onclick = () => alert(`
+${document.title}
+
+© ${new Date().getFullYear()} max0818
+`);
 
 class ListManager {
 	static add(title) {

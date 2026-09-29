@@ -7,14 +7,19 @@
 /* Верхняя панель */
 
 header {
-	display: grid;
-	grid-template-columns: max-content 1fr;
-	gap: var(--main-margin-half);
 	box-sizing: border-box;
-	padding-left: var(--main-margin);
+	padding: 0 var(--main-margin);
 }
 
-header>div {
+header span {
+	width: max-content;
+	display: grid;
+	grid-template-columns: max-content max-content;
+	gap: var(--main-margin-half);
+	cursor: help;
+}
+
+header div {
 	height: 100%;
 	width: 100%;
 	display: flex;
