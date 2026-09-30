@@ -182,3 +182,122 @@ article button:hover:active {
 	width: 50px;
 	font-size: 25px;
 }
+
+/* Модальное тело */
+
+.modal-body {
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+	backdrop-filter: blur(5px);
+	background: #1118;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 3;
+}
+
+/* Модальные окна */
+
+.modal-window {
+	min-height: 15vh;
+	min-width: 20vw;
+	max-height: 100vh;
+	max-width: 80vw;
+	padding: var(--main-margin);
+	border-radius: var(--main-margin);
+	background: var(--main-bg);
+	border: 1px solid #ffffff08;
+	box-shadow: inset 0 0 var(--main-margin) #ffffff08, 0 0 var(--main-margin) #1114;
+	transition: var(--main-tr);
+	animation: aniModal .25s forwards;
+}
+
+@keyframes aniModal {
+	from {
+		scale: .9;
+		opacity: 0;
+	}
+
+	to {
+		scale: 1;
+		opacity: 1;
+	}
+}
+
+.modal-window .modal-title {
+	display: flex;
+	justify-content: start;
+	align-items: center;
+	flex-wrap: wrap;
+	white-space: normal;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	word-break: break-word;
+	overflow: hidden;
+	font-size: 20px;
+	user-select: text;
+}
+
+.modal-window .modal-options {
+	display: flex;
+	justify-content: end;
+	gap: var(--main-margin-half);
+}
+
+.modal-window button {
+	background: none;
+	border: 1px solid var(--main-color);
+	color: var(--main-color);
+	border-radius: 100vh;
+	padding: calc(var(--main-margin-half) / 2) var(--main-margin);
+	cursor: pointer;
+	transition: var(--main-tr);
+}
+
+.modal-window button:hover {
+	background: var(--main-color);
+	color: #000;
+}
+
+.modal-window button:hover:active {
+	opacity: .5;
+}
+
+/* Модальные сообщения и выбор */
+
+.modal-buttons {
+	display: grid;
+	grid-template-rows: 1fr max-content;
+	gap: var(--main-margin);
+}
+
+.modal-buttons>div {
+	height: 100%;
+	width: 100%;
+}
+
+/* Модальный ввод */
+
+.modal-prompt {
+	display: grid;
+	grid-template-rows: 1fr max-content max-content;
+	gap: var(--main-margin);
+}
+
+.modal-prompt>div {
+	height: 100%;
+	width: 100%;
+}
+
+.modal-prompt input {
+	width: 100%;
+	box-sizing: border-box;
+	background: none;
+	color: var(--main-color);
+	border: 1px solid var(--main-color);
+	border-radius: 100vh;
+	padding: calc(var(--main-margin-half) / 2) var(--main-margin);
+}

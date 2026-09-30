@@ -143,10 +143,184 @@ class ItemList {
 }
 
 class ItemModal {
-	constructor() {}
+	static isOpened = false;
+
+	constructor() {
+		if (ItemModal.isOpened) return;
+		ItemModal.isOpened = true;
+
+		log('Открытие модального окна...');
+
+		this.initGUI();
+
+		log('Модальное окно было открыто');
+	}
+
+	initGUI() {
+		log('Инициализация интерфейса модального окна...');
+
+		this.modalBody = document.createElement('div');
+		this.modalBody.classList.add('modal-body');
+		this.modalBody.innerHTML = `
+			<div class="modal-window"></div>
+		`;
+
+		this.modalWindow = this.modalBody.querySelector('.modal-window');
+
+		document.body.appendChild(this.modalBody);
+
+		log('Интерфейс модального окна инициализирован');
+	}
+
+	close() {
+		log('Закрытие модального окна');
+		this.modalBody.remove();
+		ItemModal.isOpened = false;
+	}
+}
+
+class ItemModalAlert extends ItemModal {
+	constructor(title = '', callback = () => {}) {
+		super();
+
+		this.modalWindow.classList.add('modal-buttons');
+		this.title = title;
+		this.callback = callback;
+		this.initAlert();
+	}
+
+	initAlert() {
+		log('Инициализация модального сообщения...');
+
+		this.modalWindow.innerHTML = `
+			<div class="modal-title"></div>
+			<div class="modal-options">
+				<button>OK</button>
+			</div>
+		`;
+
+		this.modalTitle = this.modalWindow.querySelector('.modal-title');
+		this.okBtn = this.modalWindow.querySelector('button');
+
+		this.modalTitle.innerText = this.title;
+		this.okBtn.onclick = () => this.close();
+
+		log('Модальное сообщение инициализировано');
+	}
+
+	close() {
+		super.close();
+		this.callback();
+	}
+}
+
+class ItemModalConfirm extends ItemModal {
+	constructor(title = '', callback = () => {}, isYesNo = false) {
+		super();
+
+		this.modalWindow.classList.add('modal-buttons');
+		this.title = title;
+		this.callback = callback;
+		this.isYesNo = isYesNo;
+		this.initConfirm();
+	}
+
+	initConfirm() {
+		log('Инициализация модального выбора...');
+
+		const buttonsArr = this.getButtons();
+
+		this.modalWindow.innerHTML = `
+			<div class="modal-title"></div>
+			<div class="modal-options">
+				<button>${buttonsArr[0]}</button>
+				<button>${buttonsArr[1]}</button>
+			</div>
+		`;
+
+		this.modalTitle = this.modalWindow.querySelector('.modal-title');
+		const buttons = this.modalWindow.querySelectorAll('button');
+
+		this.yesBtn = buttons[0];
+		this.noBtn = buttons[1];
+
+		this.modalTitle.innerText = this.title;
+
+		this.yesBtn.onclick = () => this.close(true);
+		this.noBtn.onclick = () => this.close(false);
+
+		log('Модальный выбор инициализирован');
+	}
+
+	getButtons() {
+		if (this.isYesNo) return ['Да', 'Нет'];
+		return ['OK', 'Отмена'];
+	}
+
+	close(e) {
+		super.close();
+		this.callback(e);
+	}
+}
+
+class ItemModalPrompt extends ItemModal {
+	constructor(title = '', callback = () => {}, placeholder = '') {
+		super();
+
+		this.modalWindow.classList.add('modal-prompt');
+		this.title = title;
+		this.callback = callback;
+		this.placeholder = placeholder;
+		this.initPrompt();
+	}
+
+	initPrompt() {
+		log('Инициализация модального ввода...');
+
+		this.modalWindow.innerHTML = `
+			<div class="modal-title"></div>
+			<div class="modal-input">
+				<input autofocus>
+			</div>
+			<div class="modal-options">
+				<button>Ввод</button>
+				<button>Отмена</button>
+			</div>
+		`;
+
+		this.modalTitle = this.modalWindow.querySelector('.modal-title');
+		this.input = this.modalWindow.querySelector('input');
+		const buttons = this.modalWindow.querySelectorAll('button');
+
+		this.input.value = this.placeholder;
+
+		this.okBtn = buttons[0];
+		this.cancelBtn = buttons[1];
+
+		this.modalTitle.innerText = this.title;
+
+		this.okBtn.onclick = () => this.close(this.input.value);
+		this.cancelBtn.onclick = () => this.close(false);
+
+		this.input.onkeydown = e => {
+			if (e.key === 'Enter') {
+				e.preventDefault();
+				this.okBtn.click();
+			}
+		};
+
+		log('Модальный ввод инициализирован');
+	}
+
+	close(e) {
+		super.close();
+		this.callback(e);
+	}
 }
 
 ToolManager.init();
 
 ToolManager.add('67');
 ToolManager.add('89');
+
+//new ItemModalPrompt('Введите данные', e => log(e));
