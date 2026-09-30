@@ -97,7 +97,7 @@ class Log {
 	}
 }
 
-Main.setDebugMode(true);
-
 function log(msg) {Log.send(msg)}
 function error(msg) {Log.error(msg)}
+
+Main.setDebugMode(true);
