@@ -87,28 +87,6 @@ article {
 	grid-template-columns: 1fr max-content;
 }
 
-article>h3 {
-	position: relative;
-	width: 100%;
-	overflow: hidden;
-}
-
-article>h3::after {
-	content: '';
-	position: absolute;
-	top: 0;
-	right: 0;
-	height: 100%;
-	width: 100%;
-	background: linear-gradient(90deg, #0000, #0000, #0000, #2a2a2a);
-	transition: var(--main-tr);
-}
-
-article:hover>h3::after {
-	transition: none;
-	opacity: 0;
-}
-
 article>div {
 	height: 100%;
 	width: 100%;

@@ -183,6 +183,8 @@ class ItemModalAlert extends ItemModal {
 	constructor(title = '', callback = () => {}) {
 		super();
 
+		if (!this.modalBody) return;
+
 		this.modalWindow.classList.add('modal-buttons');
 		this.title = title;
 		this.callback = callback;
@@ -217,6 +219,8 @@ class ItemModalAlert extends ItemModal {
 class ItemModalConfirm extends ItemModal {
 	constructor(title = '', callback = () => {}, isYesNo = false) {
 		super();
+
+		if (!this.modalBody) return;
 
 		this.modalWindow.classList.add('modal-buttons');
 		this.title = title;
@@ -264,13 +268,15 @@ class ItemModalConfirm extends ItemModal {
 }
 
 class ItemModalPrompt extends ItemModal {
-	constructor(title = '', callback = () => {}, placeholder = '') {
+	constructor(title = '', callback = () => {}, defaultValue = '') {
 		super();
+
+		if (!this.modalBody) return;
 
 		this.modalWindow.classList.add('modal-prompt');
 		this.title = title;
 		this.callback = callback;
-		this.placeholder = placeholder;
+		this.defaultValue = defaultValue;
 		this.initPrompt();
 	}
 
@@ -292,7 +298,7 @@ class ItemModalPrompt extends ItemModal {
 		this.input = this.modalWindow.querySelector('input');
 		const buttons = this.modalWindow.querySelectorAll('button');
 
-		this.input.value = this.placeholder;
+		this.input.value = this.defaultValue;
 
 		this.okBtn = buttons[0];
 		this.cancelBtn = buttons[1];
@@ -323,4 +329,5 @@ ToolManager.init();
 ToolManager.add('67');
 ToolManager.add('89');
 
-//new ItemModalPrompt('Введите данные', e => log(e));
+new ItemModalPrompt('Введите данные', e => log(e));
+new ItemModalPrompt('Введите данные', e => log(e));
