@@ -46,12 +46,12 @@ main>div>div {
 	gap: var(--main-margin-half);
 }
 
-#pined-list {
+#pinned-list {
 	border-bottom: 1px solid #fff3;
 	padding-bottom: var(--main-margin);
 }
 
-#pined-list::before {
+#pinned-list::before {
 	position: sticky;
 	top: var(--header-height);
 	content: 'Закреплённые';
@@ -61,8 +61,8 @@ main>div>div {
 	z-index: 1;
 }
 
-#pined-list:empty,
-#pined-list:empty::before {
+#pinned-list:empty,
+#pinned-list:empty::before {
 	display: none;
 }
 

@@ -20,6 +20,16 @@ class Main {
 		return JSON.parse(this.load(key));
 	}
 
+	static removeItemInArray(array = [], index = 0) {
+		const temp = [];
+
+		for (let i = 0; i < array.length; i++) {
+			if (i < index || i > index) temp.push(array[i]);
+		}
+
+		return temp;
+	}
+
 	static setDebugMode(on = false) {
 		this.debugMode = on;
 	}
@@ -53,7 +63,7 @@ class Log {
 	static error(msg) {
 		if (!msg) return;
 
-		throw new Error(msg);
+		console.error(msg);
 	}
 
 	static getTime() {

@@ -30,14 +30,14 @@ class ToolManager {
 			</header>
 			<main>
 				<div>
-					<div id="pined-list"></div>
+					<div id="pinned-list"></div>
 					<div id="item-list"></div>
 				</div>
 			</main>
 		`;
 
 		const about = temp.querySelector('span');
-		this.pinedList = temp.querySelector('#pined-list');
+		this.pinnedList = temp.querySelector('#pinned-list');
 		this.itemList = temp.querySelector('#item-list');
 
 		about.onclick = () => alert(`
@@ -70,13 +70,29 @@ ${document.title}
 		this.importBtn = buttons[0];
 		this.addBtn = buttons[1];
 
+		this.addBtn.onclick = () => this.create();
+
 		document.body.appendChild(temp);
 
 		log('--- Управление инициализировано ---');
 	}
 
 	static add(title) {
-		new ItemList(title);
+		new ItemList(new ItemSystem(title, true));
+	}
+
+	static set(title) {
+		new ItemList(new ItemSystem(title));
+	}
+
+	static create(title = 'Введите название пункта', defaultValue = '') {
+		new ModalPrompt(title, e => {
+			if (e) {
+				if (ItemSystem.getObj(e)) {
+					this.create('Пункт с данным названием уже существует.\n\nВведите другое название пункта', e);
+				} else this.set(e);
+			}
+		}, defaultValue);
 	}
 }
 
@@ -84,14 +100,79 @@ ${document.title}
 // === Пункты: система ===
 
 class ItemSystem {
-	constructor(title = '') {
+	constructor(title, isGet = false) {
 		if (!title) return;
+		if (isGet) this.get(title);
+		else this.set(title);
+	}
 
-		const temp = {
+	set(title) {
+		if (ItemSystem.getObj(title)) {
+			const msg = `Пункт "${title}" уже существует`;
+			error(msg);
+			new ModalAlert(msg);
+			return;
+		}
+
+		this.obj = {
 			title,
 			pinned: false,
 			value: []
 		};
+
+		const tempList = Main.loadObj(ToolManager.title);
+		tempList.push(this.obj);
+		Main.saveObj(ToolManager.title, tempList);
+	}
+
+	get(title) {
+		const temp = ItemSystem.getObj(title, true);
+		if (temp) this.obj = temp;
+	}
+
+	setter(prop, newValue) {
+		const temp = ItemSystem.setProp(this.title, prop, newValue);
+		if (temp) this.obj[prop] = ItemSystem.getObj(this.title, true)[prop];
+	}
+
+	set title(newTitle) {
+		const temp = newTitle + '';
+		if (!temp) return;
+		this.setter('title', temp);
+	}
+
+	set pinned(pinned) {
+		this.setter('pinned', pinned);
+	}
+
+	set value(value) {
+		this.setter('value', value);
+	}
+
+	get title() {
+		return this.obj.title;
+	}
+
+	get pinned() {
+		return this.obj.pinned;
+	}
+
+	get value() {
+		return this.obj.value;
+	}
+
+	remove() {
+		let tempList = Main.loadObj(ToolManager.title);
+
+		for (let i = 0; i < tempList.length; i++) {
+			if (tempList[i].title === this.title) {
+				tempList = Main.removeItemInArray(tempList, i);
+				Main.saveObj(ToolManager.title, tempList);
+				return true;
+			}
+		}
+
+		error(`Пункт "${this.title}" не найден`);
 	}
 
 	static init() {
@@ -106,13 +187,42 @@ class ItemSystem {
 			return;
 		}
 
+		for (let item of tempList) {
+			ToolManager.add(item.title);
+		}
+
 		log('--- Список пунктов был инициализирован ---');
 	}
 
-	static checkTitle(title) {
+	static setProp(title, prop, value) {
+		const temp = this.getObj(title, true);
+		if (!temp) return;
+		temp[prop] = value;
+		return this.setObj(temp);
+	}
+
+	static setObj(obj) {
 		const tempList = Main.loadObj(ToolManager.title);
 
-		
+		for (let i = 0; i < tempList.length; i++) {
+			if (tempList[i].title === obj.title) {
+				tempList[i] = obj;
+				Main.saveObj(ToolManager.title, tempList);
+				return true;
+			}
+		}
+
+		error(`Пункт "${obj.title}" не найден`);
+	}
+
+	static getObj(title, error = false) {
+		const tempList = Main.loadObj(ToolManager.title);
+
+		for (let i = 0; i < tempList.length; i++) {
+			if (tempList[i].title === title) return tempList[i];
+		}
+
+		if (error) error(`Пункт "${title}" не найден`);
 	}
 }
 
@@ -120,11 +230,13 @@ class ItemSystem {
 // === Пункты: визуал ===
 
 class ItemList {
-	constructor(title) {
-		if (!title) return;
+	constructor(obj) {
+		if (!obj) return;
 
-		this.pin = false;
-		this.title = title;
+		this.itemObj = obj;
+		if (!this.itemObj.obj) return;
+
+		this.title = this.itemObj.title;
 		this.createItem();
 	}
 
@@ -156,17 +268,19 @@ class ItemList {
 		this.exportBtn.onclick = () => this.exportItem();
 		this.removeBtn.onclick = () => this.removeItem();
 
-		ToolManager.itemList.appendChild(this.item);
+		this.changePinComp();
 
 		log(`Пункт "${this.title}" был добавлен`);
 	}
 
 	changePinItem() {
 		log(`Вызов changePinItem для "${this.title}"`);
+		this.itemObj.pinned = !this.itemObj.pinned;
+		this.changePinComp();
+	}
 
-		this.pin = !this.pin;
-
-		if (this.pin) ToolManager.pinedList.appendChild(this.item);
+	changePinComp() {
+		if (this.itemObj.pinned) ToolManager.pinnedList.appendChild(this.item);
 		else ToolManager.itemList.appendChild(this.item);
 	}
 
@@ -183,6 +297,7 @@ class ItemList {
 			if (e) {
 				log(`Удаление пункта "${this.title}"`);
 				this.item.remove();
+				this.itemObj.remove();
 			}
 		}, true);
 	}
@@ -378,10 +493,3 @@ class ModalPrompt extends Modal {
 
 
 ToolManager.init(); // Инициализация
-
-
-// Тест
-
-ToolManager.add('67');
-ToolManager.add('89');
-ToolManager.add('67');
