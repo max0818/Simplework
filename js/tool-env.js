@@ -131,6 +131,7 @@ class ItemSystem {
 	}
 
 	setter(prop, newValue) {
+		if (!this.obj) return;
 		const temp = ItemSystem.setProp(this.title, prop, newValue);
 		if (temp) this.obj[prop] = ItemSystem.getObj(this.title, true)[prop];
 	}
