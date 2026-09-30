@@ -136,9 +136,11 @@ class ItemSystem {
 	}
 
 	set title(newTitle) {
-		const temp = newTitle + '';
-		if (!temp) return;
-		this.setter('title', temp);
+		const tempTitle = newTitle + '';
+		if (!tempTitle) return;
+
+		const temp = ItemSystem.setProp(this.title, 'title', tempTitle);
+		if (temp) this.obj.title = ItemSystem.getObj(tempTitle, true).title;
 	}
 
 	set pinned(pinned) {
@@ -198,31 +200,31 @@ class ItemSystem {
 		const temp = this.getObj(title, true);
 		if (!temp) return;
 		temp[prop] = value;
-		return this.setObj(temp);
+		return this.setObj(title, temp);
 	}
 
-	static setObj(obj) {
+	static setObj(title, obj) {
 		const tempList = Main.loadObj(ToolManager.title);
 
 		for (let i = 0; i < tempList.length; i++) {
-			if (tempList[i].title === obj.title) {
+			if (tempList[i].title === title) {
 				tempList[i] = obj;
 				Main.saveObj(ToolManager.title, tempList);
 				return true;
 			}
 		}
 
-		error(`Пункт "${obj.title}" не найден`);
+		error(`Пункт "${title}" не найден`);
 	}
 
-	static getObj(title, error = false) {
+	static getObj(title, err = false) {
 		const tempList = Main.loadObj(ToolManager.title);
 
 		for (let i = 0; i < tempList.length; i++) {
 			if (tempList[i].title === title) return tempList[i];
 		}
 
-		if (error) error(`Пункт "${title}" не найден`);
+		if (err) error(`Пункт "${title}" не найден`);
 	}
 }
 
@@ -284,8 +286,14 @@ class ItemList {
 		else ToolManager.itemList.appendChild(this.item);
 	}
 
-	renameItem() {
-		new ModalAlert('Переименование - WIP');
+	renameItem(title = 'Введите новое название', defaultValue = '') {
+		new ModalPrompt(title, e => {
+			if (e) {
+				if (ItemSystem.getObj(e)) {
+					this.renameItem('Пункт с данным названием уже существует.\n\nВведите другое название пункта', e);
+				} else this.itemObj.title = e;
+			}
+		}, defaultValue);
 	}
 
 	exportItem() {
