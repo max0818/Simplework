@@ -17,7 +17,7 @@ class Main {
 	}
 
 	static loadObj(key) {
-		return JSON.parse(this.load(key));
+		return JSON.parse(this.load(key) || '[]');
 	}
 
 	static removeItemInArray(array = [], index = 0) {
