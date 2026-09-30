@@ -206,11 +206,13 @@ class ItemSystem {
 	static setObj(title, obj) {
 		const tempList = Main.loadObj(ToolManager.title);
 
-		for (let i = 0; i < tempList.length; i++) {
-			if (tempList[i].title === title) {
-				tempList[i] = obj;
-				Main.saveObj(ToolManager.title, tempList);
-				return true;
+		if (tempList.length > 0) {
+			for (let i = 0; i < tempList.length; i++) {
+				if (tempList[i].title === title) {
+					tempList[i] = obj;
+					Main.saveObj(ToolManager.title, tempList);
+					return true;
+				}
 			}
 		}
 
@@ -220,8 +222,10 @@ class ItemSystem {
 	static getObj(title, err = false) {
 		const tempList = Main.loadObj(ToolManager.title);
 
-		for (let i = 0; i < tempList.length; i++) {
-			if (tempList[i].title === title) return tempList[i];
+		if (tempList.length > 0) {
+			for (let i = 0; i < tempList.length; i++) {
+				if (tempList[i].title === title) return tempList[i];
+			}
 		}
 
 		if (err) error(`Пункт "${title}" не найден`);
