@@ -39,7 +39,7 @@ class ToolManager {
 		about.onclick = () => alert(`
 ${document.title}
 
-© ${new Date().getFullYear()} max0818`);
+© 2026 max0818`);
 
 		document.body.appendChild(temp);
 

@@ -4,7 +4,7 @@ const toolList = document.getElementById('tool-list');
 about.onclick = () => alert(`
 ${document.title}
 
-© ${new Date().getFullYear()} max0818
+© 2026 max0818
 `);
 
 class ListManager {
