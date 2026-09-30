@@ -151,7 +151,7 @@ article button:hover:active {
 }
 
 .controls button:hover:active {
-	background: var(--main-bg-alt);
+	opacity: .5;
 	scale: .99;
 }
 

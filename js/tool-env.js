@@ -1,3 +1,5 @@
+// === Управление инструментом ===
+
 class ToolManager {
 	static isInit = false;
 
@@ -76,6 +78,16 @@ ${document.title}
 	}
 }
 
+
+// === Пункты: система ===
+
+class ItemSystem {
+	//
+}
+
+
+// === Пункты: визуал ===
+
 class ItemList {
 	constructor(title) {
 		if (!title) return;
@@ -128,26 +140,32 @@ class ItemList {
 	}
 
 	renameItem() {
-		alert('WIP');
+		new ModalAlert('Переименование - WIP');
 	}
 
 	exportItem() {
-		alert('WIP');
+		new ModalAlert('Экспорт - WIP');
 	}
 
 	removeItem() {
-		log(`Удаление пункта "${this.title}"`);
-
-		this.item.remove();
+		new ModalConfirm(`Вы точно хотите удалить пункт "${this.title}"?`, e => {
+			if (e) {
+				log(`Удаление пункта "${this.title}"`);
+				this.item.remove();
+			}
+		}, true);
 	}
 }
 
-class ItemModal {
+
+// === Модальные окна ===
+
+class Modal {
 	static isOpened = false;
 
 	constructor() {
-		if (ItemModal.isOpened) return;
-		ItemModal.isOpened = true;
+		if (Modal.isOpened) return;
+		Modal.isOpened = true;
 
 		log('Открытие модального окна...');
 
@@ -175,11 +193,12 @@ class ItemModal {
 	close() {
 		log('Закрытие модального окна');
 		this.modalBody.remove();
-		ItemModal.isOpened = false;
+		Modal.isOpened = false;
 	}
 }
 
-class ItemModalAlert extends ItemModal {
+// Сообщение
+class ModalAlert extends Modal {
 	constructor(title = '', callback = () => {}) {
 		super();
 
@@ -216,7 +235,8 @@ class ItemModalAlert extends ItemModal {
 	}
 }
 
-class ItemModalConfirm extends ItemModal {
+// Выбор
+class ModalConfirm extends Modal {
 	constructor(title = '', callback = () => {}, isYesNo = false) {
 		super();
 
@@ -267,7 +287,8 @@ class ItemModalConfirm extends ItemModal {
 	}
 }
 
-class ItemModalPrompt extends ItemModal {
+// Ввод
+class ModalPrompt extends Modal {
 	constructor(title = '', callback = () => {}, defaultValue = '') {
 		super();
 
@@ -324,10 +345,12 @@ class ItemModalPrompt extends ItemModal {
 	}
 }
 
-ToolManager.init();
+
+ToolManager.init(); // Инициализация
+
+
+// Тест
 
 ToolManager.add('67');
 ToolManager.add('89');
-
-new ItemModalPrompt('Введите данные', e => log(e));
-new ItemModalPrompt('Введите данные', e => log(e));
+ToolManager.add('67');
