@@ -73,11 +73,11 @@ main>div>div {
 	display: none;
 }
 
-#pined-list:has(+ #item-list:empty) {
+#pinned-list:has(+ #item-list:empty) {
 	border-color: #0000;
 }
 
-#pined-list:empty + #item-list:empty::before {
+#pinned-list:empty + #item-list:empty::before {
 	display: block;
 }
 
