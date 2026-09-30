@@ -258,6 +258,7 @@ class ItemList {
 			</div>
 		`;
 
+		this.h3 = this.item.querySelector('h3');
 		const buttons = this.item.querySelectorAll('button');
 
 		this.pinBtn = buttons[0];
@@ -291,7 +292,10 @@ class ItemList {
 			if (e) {
 				if (ItemSystem.getObj(e)) {
 					this.renameItem('Пункт с данным названием уже существует.\n\nВведите другое название пункта', e);
-				} else this.itemObj.title = e;
+				} else {
+					this.itemObj.title = e;
+					this.h3.textContent = e;
+				}
 			}
 		}, defaultValue);
 	}
