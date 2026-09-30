@@ -2,6 +2,7 @@
 
 class ToolManager {
 	static isInit = false;
+	static title = document.title;
 
 	static init() {
 		if (this.isInit) return;
@@ -11,12 +12,13 @@ class ToolManager {
 
 		this.initGUI();
 		this.initControls();
+		ItemSystem.init();
 		
 		log('=== ToolManager инициализирован ===');
 	}
 
 	static initGUI() {
-		log('Инициализация окружения...');
+		log('--- Инициализация окружения... ---');
 
 		const temp = document.createElement('section');
 		temp.innerHTML = `
@@ -45,7 +47,7 @@ ${document.title}
 
 		document.body.appendChild(temp);
 
-		log('Окружение инициализировано');
+		log('--- Окружение инициализировано ---');
 	}
 
 	static getIcon() {
@@ -54,7 +56,7 @@ ${document.title}
 	}
 
 	static initControls() {
-		log('Инициализация управления...');
+		log('--- Инициализация управления... ---');
 
 		const temp = document.createElement('div');
 		temp.classList.add('controls');
@@ -70,7 +72,7 @@ ${document.title}
 
 		document.body.appendChild(temp);
 
-		log('Управление инициализировано');
+		log('--- Управление инициализировано ---');
 	}
 
 	static add(title) {
@@ -82,7 +84,36 @@ ${document.title}
 // === Пункты: система ===
 
 class ItemSystem {
-	//
+	constructor(title = '') {
+		if (!title) return;
+
+		const temp = {
+			title,
+			pinned: false,
+			value: []
+		};
+	}
+
+	static init() {
+		const tempList = Main.loadObj(ToolManager.title);
+
+		log(`--- Инициализация списка пунктов ${ToolManager.title}... ---`);
+
+		if (!tempList) {
+			log('Список пунктов не обнаружен. Создание нового списка...');
+			Main.saveObj(ToolManager.title, []);
+			log('Новый список пунктов был создан');
+			return;
+		}
+
+		log('--- Список пунктов был инициализирован ---');
+	}
+
+	static checkTitle(title) {
+		const tempList = Main.loadObj(ToolManager.title);
+
+		
+	}
 }
 
 

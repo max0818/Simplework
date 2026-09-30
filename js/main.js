@@ -12,6 +12,14 @@ class Main {
 		return localStorage.getItem(key);
 	}
 
+	static saveObj(key, obj) {
+		this.save(key, JSON.stringify(obj));
+	}
+
+	static loadObj(key) {
+		return JSON.parse(this.load(key));
+	}
+
 	static setDebugMode(on = false) {
 		this.debugMode = on;
 	}
@@ -40,6 +48,12 @@ class Log {
 
 		console.log(logMsg);
 		return logMsg;
+	}
+
+	static error(msg) {
+		if (!msg) return;
+
+		throw new Error(msg);
 	}
 
 	static getTime() {
@@ -76,3 +90,4 @@ class Log {
 Main.setDebugMode(true);
 
 function log(msg) {Log.send(msg)}
+function error(msg) {Log.error(msg)}
