@@ -19,14 +19,6 @@
 	transition: var(--main-tr);
 }
 
-main>div article button {
-	opacity: 0;
-}
-
-main>div article:hover button {
-	opacity: 1;
-}
-
 .option-buttons button:hover {
 	background: var(--main-color);
 }
@@ -118,6 +110,14 @@ main>div:has(>#item-list:not(:empty)):has(>#pinned-list:not(:empty))>hr {
 
 main>div article {
 	grid-template-columns: 1fr max-content;
+}
+
+main>div article button {
+	opacity: 0;
+}
+
+main>div article:hover button {
+	opacity: 1;
 }
 
 main>div article>div {
