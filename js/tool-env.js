@@ -293,7 +293,7 @@ class ItemList {
 		this.exportBtn.onclick = () => this.exportItem();
 		this.removeBtn.onclick = () => this.removeItem();
 
-		this.itemObj.onTitleChange(e => this.h3.innerHTML = Main.escapeHTML(e));
+		this.itemObj.onTitleChange(e => this.h3.textContent = e);
 
 		for (let i of buttons) {
 			const temp = i.onclick;
@@ -589,14 +589,14 @@ class Board extends Overlay {
 		this.overlayBody.innerHTML = `
 			<header class="board-header option-buttons">
 				<div>
-					<h2 class="board-title">${this.itemObj.title}</h2>
+					<h2 class="board-title">${Main.escapeHTML(this.itemObj.title)}</h2>
 				</div>
 				<div>
 					<button class="board-close">❌</button>
 				</div>
 			</header>
 			<main class="board-main">
-				<div class="board-content">Content</div>
+				<div class="board-content"></div>
 			</main>
 			<div class="board-options option-buttons">
 				<button>📌</button>
@@ -609,16 +609,22 @@ class Board extends Overlay {
 		const title = this.overlayBody.querySelector('.board-title');
 		const buttons = this.overlayBody.querySelectorAll('button');
 
+		this.main = this.overlayBody.querySelector('.board-content');
+
 		buttons[0].onclick = () => this.close();
 
 		for (let i = 1; i < buttons.length; i++) {
 			buttons[i].onclick = this.buttons[i - 1].onclick;
 		}
 
-		this.itemObj.onTitleChange(e => title.innerHTML = Main.escapeHTML(e));
+		this.itemObj.onTitleChange(e => title.textContent = e);
 		this.itemObj.onRemove(() => this.close());
 
 		log('Board: окружение пункта готово');
+	}
+
+	check() {
+		return this.main;
 	}
 
 	close() {
