@@ -11,6 +11,8 @@ html {
 	scroll-behavior: smooth;
 	font-family: var(--main-font);
 
+	--scroll-width: 15px;
+
 	--main-font: Arial;
 
 	--main-bg: #222;
@@ -27,6 +29,7 @@ html {
 }
 
 ::-webkit-scrollbar {
+	width: var(--scroll-width);
 	background: var(--main-bg-alt);
 }
 
