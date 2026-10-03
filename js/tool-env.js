@@ -263,7 +263,7 @@ class ItemList {
 			</div>
 		`;
 
-		this.item.onclick = () => new Board();
+		this.item.onclick = () => new Board(this.itemObj, buttons);
 
 		this.h3 = this.item.querySelector('h3');
 		const buttons = this.item.querySelectorAll('button');
@@ -281,7 +281,7 @@ class ItemList {
 		for (let i of buttons) {
 			const temp = i.onclick;
 			i.onclick = e => {
-				e.stopPropagation();
+				e?.stopPropagation();
 				temp();
 			};
 		}
@@ -550,14 +550,19 @@ class ModalPrompt extends Modal {
 class Board extends Overlay {
 	static isOpened = false;
 
-	constructor() {
-		if (Board.isOpened) return;
+	constructor(obj, buttons) {
+		if (
+			Board.isOpened ||
+			!obj || !buttons
+		) return;
 		Board.isOpened = true;
 
 		super();
 
 		log('--- Board: инициализация ---');
 
+		this.itemObj = obj;
+		this.buttons = buttons;
 		this.initGUI();
 
 		log('--- Board: готов ---');
@@ -570,7 +575,7 @@ class Board extends Overlay {
 		this.overlayBody.innerHTML = `
 			<header class="board-header option-buttons">
 				<div>
-					<h2 class="board-title">Title</h2>
+					<h2 class="board-title">${this.itemObj.title}</h2>
 				</div>
 				<div>
 					<button class="board-close">❌</button>
@@ -587,6 +592,30 @@ class Board extends Overlay {
 			</div>
 		`;
 
+		const title = this.overlayBody.querySelector('.board-title');
+		const buttons = this.overlayBody.querySelectorAll('button');
+		this.closeBtn = buttons[0];
+		this.renameBtn = buttons[2];
+		this.removeBtn = buttons[4];
+
+		this.closeBtn.onclick = () => this.close();
+
+		for (let i = 1; i < buttons.length; i++) {
+			buttons[i].onclick = this.buttons[i - 1].onclick;
+		}
+
+		const tempRename = this.renameBtn.onclick;
+		const tempRemove = this.removeBtn.onclick;
+
+		this.renameBtn.onclick = () => {
+			tempRename();
+			title.innerHTML = this.itemObj.title;
+		};
+		this.removeBtn.onclick = () => {
+			tempRemove();
+			//
+		};
+
 		log('Board: окружение пункта готово');
 	}
 
@@ -599,6 +628,3 @@ class Board extends Overlay {
 
 
 ToolManager.init(); // Инициализация
-
-
-new Board();
