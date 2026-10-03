@@ -279,11 +279,9 @@ class ItemList {
 
 		for (let i of buttons) {
 			const temp = i.onclick;
-
-			i.onclick = () => {
-				this.item.onclick = null;
+			i.onclick = e => {
+				e.stopPropagation();
 				temp();
-				setTimeout(() => {this.item.onclick = () => new Board()});
 			};
 		}
 
