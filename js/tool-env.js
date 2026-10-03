@@ -563,6 +563,8 @@ class ModalPrompt extends Modal {
 
 class Board extends Overlay {
 	static isOpened = false;
+	static content = ``;
+	static itemInit = () => {};
 
 	constructor(obj, buttons) {
 		if (
@@ -596,7 +598,7 @@ class Board extends Overlay {
 				</div>
 			</header>
 			<main class="board-main">
-				<div class="board-content"></div>
+				<div class="board-content">${Board.content}</div>
 			</main>
 			<div class="board-options option-buttons">
 				<button>📌</button>
@@ -620,11 +622,12 @@ class Board extends Overlay {
 		this.itemObj.onTitleChange(e => title.textContent = e);
 		this.itemObj.onRemove(() => this.close());
 
-		log('Board: окружение пункта готово');
-	}
+		Board.itemInit({
+			itemObj: this.itemObj,
+			main: this.main
+		});
 
-	check() {
-		return this.main;
+		log('Board: окружение пункта готово');
 	}
 
 	close() {

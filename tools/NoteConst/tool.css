@@ -1,0 +1,26 @@
+.board-main {
+	overflow: hidden;
+}
+
+.board-content {
+	height: 100%;
+	padding: 0;
+}
+
+.board-content>textarea {
+	height: 100%;
+	box-sizing: border-box;
+	background: none;
+	color: var(--main-color);
+	border: none;
+	outline: none;
+	resize: none;
+	font-size: 16px;
+	padding: var(--main-margin-half);
+	padding-bottom: var(--header-height);
+}
+
+.board-content>textarea::selection {
+	background: var(--main-color);
+	color: var(--main-bg);
+}
