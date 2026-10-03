@@ -354,6 +354,10 @@ class Overlay {
 
 		log('Overlay: тело готово');
 	}
+
+	check() {
+		return this.overlayBody;
+	}
 }
 
 // --- Модальные окна ---
@@ -385,10 +389,6 @@ class Modal extends Overlay {
 		this.modalWindow = this.overlayBody.querySelector('.modal-window');
 
 		log('Интерфейс модального окна инициализирован');
-	}
-
-	check() {
-		return this.overlayBody;
 	}
 
 	close() {
