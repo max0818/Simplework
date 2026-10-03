@@ -1,17 +1,47 @@
 @media (hover: none) {
-	article button {
+	main>div article button {
 		opacity: 1;
 	}
 }
 
+.option-buttons button {
+	height: 32px;
+	width: 32px;
+	font-size: 12px;
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: none;
+	border: 1px solid #fff;
+	cursor: pointer;
+	transition: var(--main-tr);
+}
+
+main>div article button {
+	opacity: 0;
+}
+
+main>div article:hover button {
+	opacity: 1;
+}
+
+.option-buttons button:hover {
+	background: var(--main-color);
+}
+
+.option-buttons button:hover:active {
+	opacity: .75;
+}
+
 /* === Верхняя панель === */
 
-header {
+section>header {
 	box-sizing: border-box;
 	padding: 0 var(--main-margin);
 }
 
-header span {
+section>header span {
 	width: max-content;
 	display: grid;
 	grid-template-columns: max-content max-content;
@@ -19,7 +49,7 @@ header span {
 	cursor: help;
 }
 
-header div {
+section>header div {
 	height: 100%;
 	width: 100%;
 	display: flex;
@@ -27,7 +57,7 @@ header div {
 	align-items: center;
 }
 
-header img {
+section>header img {
 	height: 40px;
 	width: 40px;
 	pointer-events: none;
@@ -35,18 +65,18 @@ header img {
 
 /* === Содержимое === */
 
-main>div {
+section>main>div {
 	padding: calc(var(--main-margin) + var(--header-height)) var(--main-margin-half);
-	gap: var(--main-margin);
+	gap: var(--main-margin-half);
 }
 
-main>div>div {
+section>main>div>div {
 	display: flex;
 	flex-direction: column;
 	gap: var(--main-margin-half);
 }
 
-main>div>hr {
+section>main>div>hr {
 	height: 1px;
 	border: none;
 	background: var(--main-color-alt);
@@ -60,7 +90,9 @@ main>div>hr {
 	content: 'Закреплённые';
 	font-weight: 550;
 	backdrop-filter: blur(75px);
-	padding: var(--main-margin-half) 0;
+	box-sizing: border-box;
+	padding: calc(var(--main-margin-half) / 4) var(--main-margin-half);
+	color: var(--main-color-alt);
 	z-index: 1;
 }
 
@@ -83,44 +115,17 @@ main>div:has(>#item-list:not(:empty)):has(>#pinned-list:not(:empty))>hr {
 
 /* --- Пункты списка --- */
 
-article {
+main>div article {
 	grid-template-columns: 1fr max-content;
 }
 
-article>div {
+main>div article>div {
 	height: 100%;
 	width: 100%;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	gap: var(--main-margin-half);
-}
-
-article button {
-	height: 32px;
-	width: 32px;
-	font-size: 12px;
-	border-radius: 50%;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	background: none;
-	border: 1px solid #fff;
-	opacity: 0;
-	cursor: pointer;
-	transition: var(--main-tr);
-}
-
-article:hover button {
-	opacity: 1;
-}
-
-article button:hover {
-	background: var(--main-color);
-}
-
-article button:hover:active {
-	opacity: .75;
 }
 
 /* === Управление === */
@@ -171,13 +176,13 @@ article button:hover:active {
 	width: 100%;
 	backdrop-filter: blur(5px);
 	background: #1118;
-	display: flex;
-	justify-content: center;
-	align-items: center;
 	z-index: 3;
 }
 
 .overlay-body.modal {
+	display: flex;
+	justify-content: center;
+	align-items: center;
 	z-index: 99;
 }
 
@@ -286,4 +291,71 @@ article button:hover:active {
 
 /* --- Board --- */
 
-.board-window {}
+.overlay-body.board {
+	display: grid;
+	grid-template-rows: max-content 1fr;
+}
+
+.board-header,
+.board-main {
+	height: 100%;
+	width: 100%;
+}
+
+/* Верхняя панель */
+
+.board-header {
+	background: var(--main-bg);
+	padding: 0 var(--main-margin);
+	box-sizing: border-box;
+	display: grid;
+	gap: var(--main-margin);
+	grid-template-columns: 1fr max-content;
+}
+
+.board-header>div {
+	height: 100%;
+	width: 100%;
+	display: flex;
+	align-items: center;
+}
+
+.board-header>div:first-child {
+	position: relative;
+	overflow: hidden;
+	justify-content: start;
+}
+
+.board-header>div:first-child::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+	background: linear-gradient(90deg, #0000, #0000, #0000, var(--main-bg));
+}
+
+/* Содержимое */
+
+.board-main {
+	overflow-x: hidden;
+	overflow-y: scroll;
+}
+
+.board-content {
+	display: flex;
+	flex-direction: column;
+	padding: var(--main-margin-half);
+	padding-bottom: calc(var(--main-margin-half) + var(--header-height));
+}
+
+/* Управление */
+
+.board-options {
+	position: absolute;
+	bottom: var(--main-margin-half);
+	left: var(--main-margin-half);
+	display: flex;
+	gap: var(--main-margin-half);
+}

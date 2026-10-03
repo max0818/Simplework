@@ -255,7 +255,7 @@ class ItemList {
 		this.item = document.createElement('article');
 		this.item.innerHTML = `
 			<h3>${Main.escapeHTML(this.title)}</h3>
-			<div class="item-options">
+			<div class="item-options option-buttons">
 				<button>📌</button>
 				<button title="Переименовать">✏️</button>
 				<button title="Экспорт">📤</button>
@@ -566,7 +566,26 @@ class Board extends Overlay {
 	initGUI() {
 		log('Board: инициализация окружения пункта...');
 
-		this.overlayBody.onclick = () => this.close();
+		this.overlayBody.classList.add('board');
+		this.overlayBody.innerHTML = `
+			<header class="board-header option-buttons">
+				<div>
+					<h2 class="board-title">Title</h2>
+				</div>
+				<div>
+					<button class="board-close">❌</button>
+				</div>
+			</header>
+			<main class="board-main">
+				<div class="board-content">Content</div>
+			</main>
+			<div class="board-options option-buttons">
+				<button>📌</button>
+				<button title="Переименовать">✏️</button>
+				<button title="Экспорт">📤</button>
+				<button title="Удалить">🗑️</button>
+			</div>
+		`;
 
 		log('Board: окружение пункта готово');
 	}
@@ -580,3 +599,6 @@ class Board extends Overlay {
 
 
 ToolManager.init(); // Инициализация
+
+
+new Board();
