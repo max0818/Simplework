@@ -97,8 +97,9 @@ ${document.title}
 }
 
 
-// === Пункты: система ===
+// === Пункты ===
 
+// Система
 class ItemSystem {
 	constructor(title, isGet = false) {
 		if (!title) return;
@@ -233,9 +234,7 @@ class ItemSystem {
 	}
 }
 
-
-// === Пункты: визуал ===
-
+// Визуал
 class ItemList {
 	constructor(obj) {
 		if (!obj) return;
@@ -296,12 +295,14 @@ class ItemList {
 		new ModalPrompt(title, e => {
 			if (e) {
 				if (ItemSystem.getObj(e)) {
-					this.renameItem('Пункт с данным названием уже существует.\n\nВведите другое название пункта', e);
+					this.renameItem('Пункт с данным названием уже существует.\n\nВведите название пункта', e);
 				} else {
 					this.itemObj.title = e;
 					this.h3.textContent = e;
 				}
-			}
+			} else if (e?.length < 1) {
+				this.renameItem('Название пункта не может быть пустым.\n\nВведите другое название пункта');
+			} 
 		}, defaultValue);
 	}
 
@@ -321,14 +322,38 @@ class ItemList {
 }
 
 
-// === Модальные окна ===
+// === Overlay ===
 
-class Modal {
+class Overlay {
+	constructor() {
+		log('=== Overlay: инициализация... ===');
+
+		this.initOverlay();
+
+		log('=== Overlay: готов ===');
+	}
+
+	initOverlay() {
+		log('Overlay: создание тела...');
+
+		this.overlayBody = document.createElement('div');
+		this.overlayBody.classList.add('overlay-body');
+		document.body.appendChild(this.overlayBody);
+
+		log('Overlay: тело готово');
+	}
+}
+
+// --- Модальные окна ---
+
+class Modal extends Overlay {
 	static isOpened = false;
 
 	constructor() {
 		if (Modal.isOpened) return;
 		Modal.isOpened = true;
+
+		super();
 
 		log('Открытие модального окна...');
 
@@ -340,22 +365,22 @@ class Modal {
 	initGUI() {
 		log('Инициализация интерфейса модального окна...');
 
-		this.modalBody = document.createElement('div');
-		this.modalBody.classList.add('modal-body');
-		this.modalBody.innerHTML = `
+		this.overlayBody.innerHTML = `
 			<div class="modal-window"></div>
 		`;
 
-		this.modalWindow = this.modalBody.querySelector('.modal-window');
-
-		document.body.appendChild(this.modalBody);
+		this.modalWindow = this.overlayBody.querySelector('.modal-window');
 
 		log('Интерфейс модального окна инициализирован');
 	}
 
+	check() {
+		return this.overlayBody;
+	}
+
 	close() {
 		log('Закрытие модального окна');
-		this.modalBody.remove();
+		this.overlayBody.remove();
 		Modal.isOpened = false;
 	}
 }
@@ -365,7 +390,7 @@ class ModalAlert extends Modal {
 	constructor(title = '', callback = () => {}) {
 		super();
 
-		if (!this.modalBody) return;
+		if (!this.check()) return;
 
 		this.modalWindow.classList.add('modal-buttons');
 		this.title = title;
@@ -403,7 +428,7 @@ class ModalConfirm extends Modal {
 	constructor(title = '', callback = () => {}, isYesNo = false) {
 		super();
 
-		if (!this.modalBody) return;
+		if (!this.check()) return;
 
 		this.modalWindow.classList.add('modal-buttons');
 		this.title = title;
@@ -455,7 +480,7 @@ class ModalPrompt extends Modal {
 	constructor(title = '', callback = () => {}, defaultValue = '') {
 		super();
 
-		if (!this.modalBody) return;
+		if (!this.check()) return;
 
 		this.modalWindow.classList.add('modal-prompt');
 		this.title = title;
@@ -505,6 +530,29 @@ class ModalPrompt extends Modal {
 	close(e) {
 		super.close();
 		this.callback(e);
+	}
+}
+
+// --- Board: взаимодействие с содержимым пунктов ---
+
+class Board extends Overlay {
+	static isOpened = false;
+
+	constructor() {
+		if (Board.isOpened) return;
+		Board.isOpened = true;
+
+		super();
+
+		log('--- Board: инициализация ---');
+
+		this.initGUI();
+
+		log('--- Board: готов ---');
+	}
+
+	initGUI() {
+		//
 	}
 }
 

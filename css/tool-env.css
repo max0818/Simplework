@@ -161,9 +161,9 @@ article button:hover:active {
 	font-size: 25px;
 }
 
-/* Модальное тело */
+/* Overlay: тело */
 
-.modal-body {
+.overlay-body {
 	position: fixed;
 	top: 0;
 	left: 0;
