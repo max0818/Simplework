@@ -27,7 +27,7 @@ class ListManager {
 	}
 }
 
-const temp = ['Note'];//, 'Task', 'Count', 'Random', 'Calc', 'Rainbow', 'Password', 'Log'];
+const temp = ['Note', 'Task'];//, 'Count', 'Random', 'Calc', 'Rainbow', 'Password', 'Log'];
 for (let i = 0; i < temp.length; i++) {
 	ListManager.add(temp[i] + 'Const');
 }
