@@ -106,6 +106,8 @@ class ItemSystem {
 		if (!title) return;
 		if (isGet) this.get(title);
 		else this.set(title);
+		this.titleChangeListeners = [];
+		this.removeListeners = [];
 	}
 
 	set(title) {
@@ -144,6 +146,8 @@ class ItemSystem {
 
 		const temp = ItemSystem.setProp(this.title, 'title', tempTitle);
 		if (temp) this.obj.title = ItemSystem.getObj(tempTitle, true).title;
+
+		this.titleChangeListeners.forEach(callback => callback(newTitle));
 	}
 
 	set pinned(pinned) {
@@ -173,11 +177,22 @@ class ItemSystem {
 			if (tempList[i].title === this.title) {
 				tempList = Main.removeItemInArray(tempList, i);
 				Main.saveObj(ToolManager.title, tempList);
+				this.removeListeners.forEach(callback => callback());
 				return true;
 			}
 		}
 
 		error(`Пункт "${this.title}" не найден`);
+	}
+
+	onTitleChange(callback) {
+		if (!callback) return;
+		this.titleChangeListeners.push(callback);
+	}
+
+	onRemove(callback) {
+		if (!callback) return;
+		this.removeListeners.push(callback);
 	}
 
 	static init() {
@@ -278,6 +293,8 @@ class ItemList {
 		this.exportBtn.onclick = () => this.exportItem();
 		this.removeBtn.onclick = () => this.removeItem();
 
+		this.itemObj.onTitleChange(e => this.h3.innerHTML = Main.escapeHTML(e));
+
 		for (let i of buttons) {
 			const temp = i.onclick;
 			i.onclick = e => {
@@ -302,15 +319,12 @@ class ItemList {
 		else ToolManager.itemList.appendChild(this.item);
 	}
 
-	renameItem(title = 'Введите новое название', defaultValue = '') {
+	renameItem(title = 'Введите новое название', defaultValue = this.itemObj.title) {
 		new ModalPrompt(title, e => {
 			if (e) {
 				if (ItemSystem.getObj(e)) {
 					this.renameItem('Пункт с данным названием уже существует.\n\nВведите название пункта', e);
-				} else {
-					this.itemObj.title = e;
-					this.h3.textContent = e;
-				}
+				} else this.itemObj.title = e;
 			} else if (e?.length < 1) {
 				this.renameItem('Название пункта не может быть пустым.\n\nВведите другое название пункта');
 			} 
@@ -594,27 +608,15 @@ class Board extends Overlay {
 
 		const title = this.overlayBody.querySelector('.board-title');
 		const buttons = this.overlayBody.querySelectorAll('button');
-		this.closeBtn = buttons[0];
-		this.renameBtn = buttons[2];
-		this.removeBtn = buttons[4];
 
-		this.closeBtn.onclick = () => this.close();
+		buttons[0].onclick = () => this.close();
 
 		for (let i = 1; i < buttons.length; i++) {
 			buttons[i].onclick = this.buttons[i - 1].onclick;
 		}
 
-		const tempRename = this.renameBtn.onclick;
-		const tempRemove = this.removeBtn.onclick;
-
-		this.renameBtn.onclick = () => {
-			tempRename();
-			title.innerHTML = this.itemObj.title;
-		};
-		this.removeBtn.onclick = () => {
-			tempRemove();
-			//
-		};
+		this.itemObj.onTitleChange(e => title.innerHTML = Main.escapeHTML(e));
+		this.itemObj.onRemove(() => this.close());
 
 		log('Board: окружение пункта готово');
 	}
