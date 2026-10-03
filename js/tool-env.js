@@ -258,18 +258,18 @@ class ItemList {
 		this.itemObj = obj;
 		if (!this.itemObj.obj) return;
 
-		this.title = this.itemObj.title;
+		this.itemObj.title;
 		this.createItem();
 	}
 
 	createItem() {
 		if (!ToolManager.isInit) return;
 
-		log(`Добавление пункта "${this.title}"...`);
+		log(`Добавление пункта "${this.itemObj.title}"...`);
 
 		this.item = document.createElement('article');
 		this.item.innerHTML = `
-			<h3>${Main.escapeHTML(this.title)}</h3>
+			<h3>${Main.escapeHTML(this.itemObj.title)}</h3>
 			<div class="item-options option-buttons">
 				<button>📌</button>
 				<button title="Переименовать">✏️</button>
@@ -305,11 +305,11 @@ class ItemList {
 
 		this.changePinComp();
 
-		log(`Пункт "${this.title}" был добавлен`);
+		log(`Пункт "${this.itemObj.title}" был добавлен`);
 	}
 
 	changePinItem() {
-		log(`Вызов changePinItem для "${this.title}"`);
+		log(`Вызов changePinItem для "${this.itemObj.title}"`);
 		this.itemObj.pinned = !this.itemObj.pinned;
 		this.changePinComp();
 	}
