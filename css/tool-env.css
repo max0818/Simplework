@@ -283,3 +283,7 @@ article button:hover:active {
 	border-radius: 100vh;
 	padding: calc(var(--main-margin-half) / 2) var(--main-margin);
 }
+
+/* --- Board --- */
+
+.board-window {}
