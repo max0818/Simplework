@@ -565,7 +565,17 @@ class Board extends Overlay {
 	}
 
 	initGUI() {
-		//
+		log('Board: инициализация окружения пункта...');
+
+		this.overlayBody.onclick = () => this.close();
+
+		log('Board: окружение пункта готово');
+	}
+
+	close() {
+		log('Board: закрытие');
+		this.overlayBody.remove();
+		Board.isOpened = false;
 	}
 }
 
