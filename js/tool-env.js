@@ -336,9 +336,9 @@ class ItemList {
 	}
 
 	removeItem() {
-		new ModalConfirm(`Вы точно хотите удалить пункт "${this.title}"?`, e => {
+		new ModalConfirm(`Вы точно хотите удалить пункт "${this.itemObj.title}"?`, e => {
 			if (e) {
-				log(`Удаление пункта "${this.title}"`);
+				log(`Удаление пункта "${this.itemObj.title}"`);
 				this.item.remove();
 				this.itemObj.remove();
 			}
