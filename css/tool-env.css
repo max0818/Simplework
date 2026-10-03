@@ -4,7 +4,7 @@
 	}
 }
 
-/* Верхняя панель */
+/* === Верхняя панель === */
 
 header {
 	box-sizing: border-box;
@@ -33,7 +33,7 @@ header img {
 	pointer-events: none;
 }
 
-/* Содержимое */
+/* === Содержимое === */
 
 main>div {
 	padding: calc(var(--main-margin) + var(--header-height)) var(--main-margin-half);
@@ -81,7 +81,7 @@ main>div>div {
 	display: block;
 }
 
-/* Пункты списка */
+/* --- Пункты списка --- */
 
 article {
 	grid-template-columns: 1fr max-content;
@@ -123,7 +123,7 @@ article button:hover:active {
 	opacity: .75;
 }
 
-/* Управление */
+/* === Управление === */
 
 .controls {
 	position: fixed;
@@ -161,7 +161,7 @@ article button:hover:active {
 	font-size: 25px;
 }
 
-/* Overlay: тело */
+/* === Overlay: тело === */
 
 .overlay-body {
 	position: fixed;
@@ -177,7 +177,11 @@ article button:hover:active {
 	z-index: 3;
 }
 
-/* Модальные окна */
+.overlay-body.modal {
+	z-index: 99;
+}
+
+/* --- Модальные окна --- */
 
 .modal-window {
 	min-height: 15vh;

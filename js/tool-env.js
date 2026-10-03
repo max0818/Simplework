@@ -262,6 +262,8 @@ class ItemList {
 			</div>
 		`;
 
+		this.item.onclick = () => new Board();
+
 		this.h3 = this.item.querySelector('h3');
 		const buttons = this.item.querySelectorAll('button');
 
@@ -274,6 +276,16 @@ class ItemList {
 		this.renameBtn.onclick = () => this.renameItem();
 		this.exportBtn.onclick = () => this.exportItem();
 		this.removeBtn.onclick = () => this.removeItem();
+
+		for (let i of buttons) {
+			const temp = i.onclick;
+
+			i.onclick = () => {
+				this.item.onclick = null;
+				temp();
+				setTimeout(() => {this.item.onclick = () => new Board()});
+			};
+		}
 
 		this.changePinComp();
 
@@ -365,6 +377,7 @@ class Modal extends Overlay {
 	initGUI() {
 		log('Инициализация интерфейса модального окна...');
 
+		this.overlayBody.classList.add('modal');
 		this.overlayBody.innerHTML = `
 			<div class="modal-window"></div>
 		`;
