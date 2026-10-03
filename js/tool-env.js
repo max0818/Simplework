@@ -31,6 +31,7 @@ class ToolManager {
 			<main>
 				<div>
 					<div id="pinned-list"></div>
+					<hr>
 					<div id="item-list"></div>
 				</div>
 			</main>

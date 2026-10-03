@@ -46,9 +46,12 @@ main>div>div {
 	gap: var(--main-margin-half);
 }
 
-#pinned-list {
-	border-bottom: 1px solid #fff3;
-	padding-bottom: var(--main-margin);
+main>div>hr {
+	height: 1px;
+	border: none;
+	background: var(--main-color-alt);
+	width: calc(100% - var(--main-margin));
+	display: none;
 }
 
 #pinned-list::before {
@@ -73,11 +76,8 @@ main>div>div {
 	display: none;
 }
 
-#pinned-list:has(+ #item-list:empty) {
-	border-color: #0000;
-}
-
-#pinned-list:empty + #item-list:empty::before {
+#pinned-list:empty + #item-list:empty::before,
+main>div:has(>#item-list:not(:empty)):has(>#pinned-list:not(:empty))>hr {
 	display: block;
 }
 
