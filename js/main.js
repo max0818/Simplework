@@ -46,8 +46,7 @@ class Main {
 			'=': '&#x3D;'
 		};
 
-		//return String(string).replace(/[&<>"'`=\/]/g, ch => temp[ch]);
-		return string;
+		return String(string).replace(/[&<>"'`=\/]/g, ch => temp[ch]);
 	}
 
 	static copy(...args) {
