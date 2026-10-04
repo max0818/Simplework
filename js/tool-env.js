@@ -564,7 +564,7 @@ class ModalPrompt extends Modal {
 class Board extends Overlay {
 	static isOpened = false;
 	static content = ``;
-	static itemInit = () => {};
+	static onopen = () => {};
 
 	constructor(obj, buttons) {
 		if (
@@ -601,28 +601,33 @@ class Board extends Overlay {
 				<div class="board-content">${Board.content}</div>
 			</main>
 			<div class="board-options option-buttons">
-				<button>📌</button>
-				<button title="Переименовать">✏️</button>
-				<button title="Экспорт">📤</button>
-				<button title="Удалить">🗑️</button>
+				<button class="pinBtn">📌</button>
+				<button class="renameBtn" title="Переименовать">✏️</button>
+				<button class="exportBtn" title="Экспорт">📤</button>
+				<button class="removeBtn" title="Удалить">🗑️</button>
 			</div>
 		`;
 
 		const title = this.overlayBody.querySelector('.board-title');
-		const buttons = this.overlayBody.querySelectorAll('button');
+		const closeBtn = this.overlayBody.querySelector('.board-close');
+		const pinBtn = this.overlayBody.querySelector('.pinBtn');
+		const renameBtn = this.overlayBody.querySelector('.renameBtn');
+		const exportBtn = this.overlayBody.querySelector('.exportBtn');
+		const removeBtn = this.overlayBody.querySelector('.removeBtn');
 
 		this.main = this.overlayBody.querySelector('.board-content');
 
-		buttons[0].onclick = () => this.close();
+		closeBtn.onclick = () => this.close();
 
-		for (let i = 1; i < buttons.length; i++) {
-			buttons[i].onclick = this.buttons[i - 1].onclick;
-		}
+		pinBtn.onclick = this.buttons[0].onclick;
+		renameBtn.onclick = this.buttons[1].onclick;
+		exportBtn.onclick = this.buttons[2].onclick;
+		removeBtn.onclick = this.buttons[3].onclick;
 
 		this.itemObj.onTitleChange(e => title.textContent = e);
 		this.itemObj.onRemove(() => this.close());
 
-		Board.itemInit({
+		Board.onopen({
 			itemObj: this.itemObj,
 			main: this.main
 		});

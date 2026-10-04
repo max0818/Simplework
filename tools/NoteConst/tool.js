@@ -1,5 +1,5 @@
 Board.content = `<textarea></textarea>`;
-Board.itemInit = e => {
+Board.onopen = e => {
 	const input = e.main.querySelector('textarea');
 	input.value = e.itemObj.value[0] || '';
 
