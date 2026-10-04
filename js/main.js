@@ -46,7 +46,35 @@ class Main {
 			'=': '&#x3D;'
 		};
 
-		return String(string).replace(/[&<>"'`=\/]/g, ch => temp[ch]);
+		//return String(string).replace(/[&<>"'`=\/]/g, ch => temp[ch]);
+		return string;
+	}
+
+	static copy(...args) {
+		if (args.length > 0) {
+			if (!this.copyMessage) {
+				this.copyMessage = true;
+
+				const temp = document.createElement('div');
+				temp.classList.add('copy-message');
+				temp.textContent = 'Скопировано!';
+				document.body.appendChild(temp);
+
+				setTimeout(() => this.copyMessage = false, 2000);
+			}
+
+			let text = '';
+
+			for (let i = 0; i < args.length; i++) {
+				text += args[i] + ' ';
+			}
+
+			try {
+				navigator.clipboard.writeText(text.trim());
+			} catch (e) {
+				console.error(e);
+			}
+		}
 	}
 }
 
@@ -100,4 +128,4 @@ class Log {
 function log(msg) {Log.send(msg)}
 function error(msg) {Log.error(msg)}
 
-Main.setDebugMode(true);
+Main.setDebugMode();
