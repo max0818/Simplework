@@ -304,6 +304,7 @@ class ItemList {
 		}
 
 		this.changePinComp();
+		this.item.onclick(); // Temp
 
 		log(`Пункт "${this.itemObj.title}" был добавлен`);
 	}
@@ -627,7 +628,7 @@ class Board extends Overlay {
 		this.itemObj.onTitleChange(e => title.textContent = e);
 		this.itemObj.onRemove(() => this.close());
 
-		Board.onopen({
+		Board.onInit({
 			itemObj: this.itemObj,
 			main: this.main
 		});
