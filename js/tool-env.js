@@ -304,7 +304,6 @@ class ItemList {
 		}
 
 		this.changePinComp();
-		this.item.onclick(); // Temp
 
 		log(`Пункт "${this.itemObj.title}" был добавлен`);
 	}
