@@ -564,7 +564,7 @@ class ModalPrompt extends Modal {
 class Board extends Overlay {
 	static isOpened = false;
 	static content = ``;
-	static onopen = () => {};
+	static onInit = () => {};
 
 	constructor(obj, buttons) {
 		if (
