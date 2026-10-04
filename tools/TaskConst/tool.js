@@ -9,6 +9,6 @@ Board.content = `
 	</details>
 	<button>+</button>
 `;
-Board.onopen = e => {
+Board.onInit = e => {
 	//
 };
