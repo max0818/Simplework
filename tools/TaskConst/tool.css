@@ -1,1 +1,157 @@
-.board-content {}
+.board-content {
+	gap: var(--main-margin-half);
+}
+
+.board-content .list {
+	padding: var(--main-margin-half);
+	box-sizing: border-box;
+	background: var(--main-bg);
+	border-radius: var(--main-margin-half);
+}
+
+.board-content .list-inPr,
+.board-content .list-done {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.board-content .list-inPr:empty::after {
+	content: 'Список задач пуст. Нажмите на "+" для добавления новой задачи';
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	padding: 20vh 0;
+	opacity: .5;
+}
+
+.board-content details:open>summary {
+	margin-bottom: var(--main-margin-half);
+}
+
+.board-content details>summary>span:last-child {
+	opacity: .5;
+}
+
+.board-content details>.list-done:empty::after {
+	content: 'Выполненные задачи отсутствуют';
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	opacity: .5;
+	padding: var(--main-margin-half) 0;
+}
+
+.board-content .controls>button {
+	position: fixed;
+	bottom: var(--main-margin);
+	right: calc(var(--scroll-width) + var(--main-margin));
+}
+
+.board-content .task {
+	width: 100%;
+	display: grid;
+	grid-template-columns: max-content 1fr max-content;
+	gap: var(--main-margin-half);
+	padding: var(--main-margin-half);
+	box-sizing: border-box;
+	border-radius: var(--main-margin-half);
+	transition: var(--main-tr);
+}
+
+.board-content .task>div {
+	height: 100%;
+	width: 100%;
+	display: flex;
+	justify-content: start;
+	align-items: center;
+}
+
+.board-content .task>:first-child,
+.board-content .task>.option-buttons {
+	justify-content: center;
+}
+
+.board-content .task:hover {
+	background: var(--main-bg-alt);
+}
+
+.board-content .list-done .task {
+	opacity: .75;
+}
+
+.board-content .task .task-remove {
+	opacity: 0;
+}
+
+.board-content .task:hover .task-remove {
+	opacity: 1;
+}
+
+.board-content .task .task-btn {
+	position: relative;
+	height: 20px;
+	width: 20px;
+	border: 1px solid var(--main-bg-alt2);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: var(--main-color);
+	font-size: 24px;
+	background: none;
+	box-sizing: border-box;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.board-content .task-btn::before {
+	content: '✓';
+	position: absolute;
+	transform: translate(2px, -6px);
+	opacity: 0;
+	transition: var(--main-tr);
+}
+
+.board-content .task-btn:hover::before {
+	opacity: 1;
+}
+
+.board-content .list-done .task-btn::before {
+	opacity: 1;
+}
+
+.board-content .task-btn:active::after {
+	content: '';
+	position: absolute;
+	height: 0;
+	width: 0;
+	border-radius: 50%;
+	opacity: 0;
+	background: var(--main-color);
+	animation: aniTaskButton .5s forwards;
+}
+
+@keyframes aniTaskButton {
+	50% {
+		opacity: .15;
+	}
+
+	100% {
+		height: 50px;
+		width: 50px;
+		opacity: 0;
+	}
+}
+
+.board-content .task-title {
+	width: 100%;
+	overflow: hidden;
+	cursor: text;
+}
+
+.board-content .task-title>span {
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
