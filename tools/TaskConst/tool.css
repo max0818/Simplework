@@ -1,4 +1,6 @@
 .board-content {
+	padding: var(--main-margin);
+	padding-bottom: calc(var(--main-margin-half) + var(--header-height));
 	gap: var(--main-margin-half);
 }
 
