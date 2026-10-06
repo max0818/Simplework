@@ -1,67 +1,33 @@
-class IdManager {
-	static idList = [];
-
-	constructor() {
-		this.id = IdManager.getNewId();
-		this.index = IdManager.add(this.id);
-	}
-
-	remove() {
-		IdManager.remove(this.index);
-	}
-
-	static init(itemObj) {
-		this.itemObj = itemObj;
-
-		if (this.itemObj.value.length === 0) {
-			this.itemObj.value = [[]];
-		} else this.idList = this.itemObj.value[0];
-	}
-
-	static getNewId() {
-		let id = 0;
-
-		while (id === this.idList[id]) {
-			++id;
-		}
-
-		return id;
-	}
-
-	static add(id) {
-		this.idList.push(id);
-		return this.idList.length - 1;
-	}
-
-	static remove(index) {
-		this.idList = Main.removeItemInArray(this.idList, index);
-	}
-}
-
 class Task {
-	constructor(listInPr, listDone, count, title) {
+	constructor(listInPr, listDone, count) {
 		if (
 			!listInPr ||
 			!listDone ||
-			!count ||
-			!title
+			!count
 		) return;
 
 		this.listInPr = listInPr;
 		this.listDone = listDone;
 		this.count = count;
+	}
 
-		this.idm = new IdManager();
+	get(title, isDone) {
+		if (!title) return;
 
-		this.obj = {
-			title,
-			id: this.idm.id
-		};
+		this.title = title;
+
+		this.init(isDone);
+	}
+
+	set(title) {
+		if (!title) return;
+
+		this.title = title;
 
 		this.init();
 	}
 
-	init() {
+	init(isDone = false) {
 		this.elem = document.createElement('div');
 		this.elem.classList.add('task');
 		this.elem.innerHTML = `
@@ -69,7 +35,7 @@ class Task {
 				<button class="task-btn"></button>
 			</div>
 			<div class="task-title">
-				<span class="task-title-value">${Main.escapeHTML(this.obj.title)}</span>
+				<span class="task-title-value">${Main.escapeHTML(this.title)}</span>
 			</div>
 			<div class="option-buttons">
 				<button class="task-remove">🗑️</button>
@@ -88,7 +54,8 @@ class Task {
 		this.taskBtn.onclick = () => this.done();
 		this.taskRemove.onclick = () => this.remove();
 
-		this.listInPr.prepend(this.elem);
+		if (isDone) this.listDone.prepend(this.elem);
+		else this.listInPr.prepend(this.elem);
 	}
 
 	done() {
@@ -103,10 +70,10 @@ class Task {
 		this.updateCount();
 	}
 
-	changeTitle(title = 'Введите новое название задачи', defaultValue = this.obj.title) {
+	changeTitle(title = 'Введите новое название задачи', defaultValue = this.title) {
 		new ModalPrompt(title, e => {
 			if (e) {
-				this.obj.title = e;
+				this.title = e;
 				this.titleElem.textContent = e;
 			} else if (e?.length < 1) {
 				this.changeTitle('Название не может быть пустым\n\nВведите новое название задачи', defaultValue);
@@ -119,12 +86,16 @@ class Task {
 	}
 
 	remove() {
-		new ModalConfirm(`Вы точно хотите удалить задачу "${this.obj.title}"?`, e => {
-			if (e) {
-				this.elem.remove();
-				this.idm.remove();
-			}
+		new ModalConfirm(`Вы точно хотите удалить задачу "${this.title}"?`, e => {
+			if (e) this.elem.remove();
 		}, true);
+	}
+
+	static init(listInPr, listDone, count, itemObj) {
+		if (itemObj.value.length > 0) {
+			itemObj.value[0].forEach(e => new Task(listInPr, listDone, count).get(e));
+			itemObj.value[1].forEach(e => new Task(listInPr, listDone, count).get(e, true));
+		} else itemObj.value = [[], []];
 	}
 
 	static addTask(listInPr, listDone, count, title = 'Введите задачу') {
@@ -153,6 +124,8 @@ Board.onInit = e => {
 	const listDone = e.main.querySelector('.list-done');
 	const countSpan = e.main.querySelector('.count');
 	const addBtn = e.main.querySelector('.addBtn');
+
+	Task.init(listInPr, listDone, countSpan, e.itemObj);
 
 	addBtn.onclick = () => Task.addTask(listInPr, listDone, countSpan);
 };
