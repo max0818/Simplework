@@ -43,6 +43,7 @@ class Task {
 		if (
 			!listInPr ||
 			!listDone ||
+			!count ||
 			!title
 		) return;
 
@@ -50,7 +51,12 @@ class Task {
 		this.listDone = listDone;
 		this.count = count;
 
-		this.title = title;
+		this.idm = new IdManager();
+
+		this.obj = {
+			title,
+			id: this.idm.id
+		};
 
 		this.init();
 	}
@@ -63,7 +69,7 @@ class Task {
 				<button class="task-btn"></button>
 			</div>
 			<div class="task-title">
-				<span class="task-title-value">${Main.escapeHTML(this.title)}</span>
+				<span class="task-title-value">${Main.escapeHTML(this.obj.title)}</span>
 			</div>
 			<div class="option-buttons">
 				<button class="task-remove">🗑️</button>
@@ -100,7 +106,7 @@ class Task {
 	changeTitle(title = 'Введите новое название задачи') {
 		new ModalPrompt(title, e => {
 			if (e) {
-				this.title = e;
+				this.obj.title = e;
 				this.titleElem.textContent = e;
 			} else if (e?.length < 1) {
 				this.changeTitle('Название не может быть пустым\n\nВведите новое название задачи');
@@ -113,8 +119,11 @@ class Task {
 	}
 
 	remove() {
-		new ModalConfirm(`Вы точно хотите удалить задачу "${this.title}"?`, e => {
-			if (e) this.elem.remove();
+		new ModalConfirm(`Вы точно хотите удалить задачу "${this.obj.title}"?`, e => {
+			if (e) {
+				this.elem.remove();
+				this.idm.remove();
+			}
 		}, true);
 	}
 
