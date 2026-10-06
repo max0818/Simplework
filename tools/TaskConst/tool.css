@@ -19,7 +19,7 @@
 }
 
 .board-content .list-inPr:empty::after {
-	content: 'Список задач пуст. Нажмите на "+" для добавления новой задачи';
+	content: 'Список задач пуст';
 	width: 100%;
 	display: flex;
 	justify-content: center;
