@@ -1,5 +1,45 @@
+class IdManager {
+	static idList = [];
+
+	constructor() {
+		this.id = IdManager.getNewId();
+		this.index = IdManager.add(this.id);
+	}
+
+	remove() {
+		IdManager.remove(this.index);
+	}
+
+	static init(itemObj) {
+		this.itemObj = itemObj;
+
+		if (this.itemObj.value.length === 0) {
+			this.itemObj.value = [[]];
+		} else this.idList = this.itemObj.value[0];
+	}
+
+	static getNewId() {
+		let id = 0;
+
+		while (id === this.idList[id]) {
+			++id;
+		}
+
+		return id;
+	}
+
+	static add(id) {
+		this.idList.push(id);
+		return this.idList.length - 1;
+	}
+
+	static remove(index) {
+		this.idList = Main.removeItemInArray(this.idList, index);
+	}
+}
+
 class Task {
-	constructor(listInPr, listDone, title) {
+	constructor(listInPr, listDone, count, title) {
 		if (
 			!listInPr ||
 			!listDone ||
@@ -8,9 +48,9 @@ class Task {
 
 		this.listInPr = listInPr;
 		this.listDone = listDone;
-		this.title = title;
+		this.count = count;
 
-		this.changeTitleListeners = [];
+		this.title = title;
 
 		this.init();
 	}
@@ -48,11 +88,13 @@ class Task {
 	done() {
 		this.listDone.prepend(this.elem);
 		this.taskBtn.onclick = () => this.inPr();
+		this.updateCount();
 	}
 
 	inPr() {
 		this.listInPr.prepend(this.elem);
 		this.taskBtn.onclick = () => this.done();
+		this.updateCount();
 	}
 
 	changeTitle(title = 'Введите новое название задачи') {
@@ -66,22 +108,21 @@ class Task {
 		});
 	}
 
+	updateCount() {
+		this.count.textContent = this.listDone.getElementsByClassName('task').length || 0;
+	}
+
 	remove() {
 		new ModalConfirm(`Вы точно хотите удалить задачу "${this.title}"?`, e => {
 			if (e) this.elem.remove();
 		}, true);
 	}
 
-	onChangeTitle(callback) {
-		if (!callback) return;
-		this.changeTitleListeners.push(callback);
-	}
-
-	static addTask(listInPr, listDone, title = 'Введите задачу') {
+	static addTask(listInPr, listDone, count, title = 'Введите задачу') {
 		new ModalPrompt(title, e => {
-			if (e) new Task(listInPr, listDone, e);
+			if (e) new Task(listInPr, listDone, count, e);
 			else if (e?.length < 1) {
-				this.addTask(listInPr, listDone, 'Задача не может быть пустой\n\nВведите задачу');
+				this.addTask(listInPr, listDone, count, 'Задача не может быть пустой\n\nВведите задачу');
 			}
 		});
 	}
@@ -101,7 +142,8 @@ Board.content = `
 Board.onInit = e => {
 	const listInPr = e.main.querySelector('.list-inPr');
 	const listDone = e.main.querySelector('.list-done');
+	const countSpan = e.main.querySelector('.count');
 	const addBtn = e.main.querySelector('.addBtn');
 
-	addBtn.onclick = () => Task.addTask(listInPr, listDone);
+	addBtn.onclick = () => Task.addTask(listInPr, listDone, countSpan);
 };
