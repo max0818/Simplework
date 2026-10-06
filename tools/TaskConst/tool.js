@@ -103,15 +103,15 @@ class Task {
 		this.updateCount();
 	}
 
-	changeTitle(title = 'Введите новое название задачи') {
+	changeTitle(title = 'Введите новое название задачи', defaultValue = this.obj.title) {
 		new ModalPrompt(title, e => {
 			if (e) {
 				this.obj.title = e;
 				this.titleElem.textContent = e;
 			} else if (e?.length < 1) {
-				this.changeTitle('Название не может быть пустым\n\nВведите новое название задачи');
+				this.changeTitle('Название не может быть пустым\n\nВведите новое название задачи', defaultValue);
 			}
-		});
+		}, defaultValue);
 	}
 
 	updateCount() {
