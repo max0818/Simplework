@@ -1,33 +1,69 @@
+class IdManager {
+	static count = 0;
+
+	static init(itemObj) {
+		const temp = itemObj.value;
+
+		if (temp.length > 0) this.count = temp[0];
+		else itemObj.value = [this.count, [], []];
+
+		this.itemObj = itemObj;
+	}
+
+	static getNewId() {
+		this.count++;
+
+		const temp = this.itemObj.value;
+		temp[0] = this.count;
+		this.itemObj.value = temp;
+
+		return this.count;
+	}
+}
+
 class Task {
-	constructor(listInPr, listDone, count) {
+	constructor(itemObj, listInPr, listDone, count, title, id, isDone) {
 		if (
+			!itemObj ||
 			!listInPr ||
 			!listDone ||
-			!count
+			!count ||
+			!title
 		) return;
 
+		this.itemObj = itemObj;
 		this.listInPr = listInPr;
 		this.listDone = listDone;
 		this.count = count;
-	}
 
-	get(title, isDone) {
-		if (!title) return;
-
+		this.id = id ?? IdManager.getNewId();
 		this.title = title;
-
-		this.init(isDone);
-	}
-
-	set(title) {
-		if (!title) return;
-
-		this.title = title;
+		this.isDone = isDone;
 
 		this.init();
 	}
 
-	init(isDone = false) {
+	save() {
+		const temp = this.itemObj.value;
+
+		temp[this.isDone ? 2 : 1].push({
+			id: this.id,
+			title: this.title
+		});
+
+		this.itemObj.value = temp;
+	}
+	
+	removeSave() {
+		const temp = this.itemObj.value;
+
+		const i = this.isDone ? 2 : 1;
+		temp[i] = temp[i].filter(t => t.id !== this.id);
+
+		this.itemObj.value = temp;
+	}
+
+	init() {
 		this.elem = document.createElement('div');
 		this.elem.classList.add('task');
 		this.elem.innerHTML = `
@@ -51,20 +87,28 @@ class Task {
 		this.taskBtn = buttons[0];
 		this.taskRemove = buttons[1];
 
-		this.taskBtn.onclick = () => this.done();
+		this.taskBtn.onclick = () => {this.isDone ? this.inPr() : this.done()};
 		this.taskRemove.onclick = () => this.remove();
 
-		if (isDone) this.listDone.prepend(this.elem);
+		if (this.isDone) this.listDone.prepend(this.elem);
 		else this.listInPr.prepend(this.elem);
+
+		this.updateCount();
 	}
 
 	done() {
+		this.removeSave();
+		this.isDone = true;
+		this.save();
 		this.listDone.prepend(this.elem);
 		this.taskBtn.onclick = () => this.inPr();
 		this.updateCount();
 	}
 
 	inPr() {
+		this.removeSave();
+		this.isDone = false;
+		this.save();
 		this.listInPr.prepend(this.elem);
 		this.taskBtn.onclick = () => this.done();
 		this.updateCount();
@@ -82,27 +126,33 @@ class Task {
 	}
 
 	updateCount() {
-		this.count.textContent = this.listDone.getElementsByClassName('task').length || 0;
+		const temp = this.itemObj.value[2];
+		this.count.textContent = temp.length || 0;
 	}
 
 	remove() {
 		new ModalConfirm(`Вы точно хотите удалить задачу "${this.title}"?`, e => {
-			if (e) this.elem.remove();
+			if (!e) return;
+			this.removeSave();
+			this.elem.remove();
+			this.updateCount();
 		}, true);
 	}
 
-	static init(listInPr, listDone, count, itemObj) {
-		if (itemObj.value.length > 0) {
-			itemObj.value[0].forEach(e => new Task(listInPr, listDone, count).get(e));
-			itemObj.value[1].forEach(e => new Task(listInPr, listDone, count).get(e, true));
-		} else itemObj.value = [[], []];
+	static init(itemObj, listInPr, listDone, count) {
+		const temp = itemObj.value;
+
+		if (temp.length > 0) {
+			temp[1].forEach(e => new Task(itemObj, listInPr, listDone, count, e.title, e.id));
+			temp[2].forEach(e => new Task(itemObj, listInPr, listDone, count, e.title, e.id, true));
+		} else itemObj.value = [IdManager.count, [], []];
 	}
 
-	static addTask(listInPr, listDone, count, title = 'Введите задачу') {
+	static addTask(itemObj, listInPr, listDone, count, title = 'Введите название задачи') {
 		new ModalPrompt(title, e => {
-			if (e) new Task(listInPr, listDone, count, e);
+			if (e) new Task(itemObj, listInPr, listDone, count, e).save();
 			else if (e?.length < 1) {
-				this.addTask(listInPr, listDone, count, 'Задача не может быть пустой\n\nВведите задачу');
+				this.addTask(itemObj, listInPr, listDone, count, 'Название задачи не может быть пустым\n\nВведите название задачи');
 			}
 		});
 	}
@@ -125,7 +175,9 @@ Board.onInit = e => {
 	const countSpan = e.main.querySelector('.count');
 	const addBtn = e.main.querySelector('.addBtn');
 
-	Task.init(listInPr, listDone, countSpan, e.itemObj);
+	IdManager.init(e.itemObj);
 
-	addBtn.onclick = () => Task.addTask(listInPr, listDone, countSpan);
+	Task.init(e.itemObj, listInPr, listDone, countSpan);
+
+	addBtn.onclick = () => Task.addTask(e.itemObj, listInPr, listDone, countSpan);
 };
