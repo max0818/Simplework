@@ -40,14 +40,16 @@ class Counter {
 	}
 
 	greater() {
-		if (this.isZero()) return;
-		const temp = eval(this.value + this.getComp(true) + this.step);
-		this.setValue(temp);
+		this.changeComp(true);
 	}
 
 	less() {
+		this.changeComp();
+	}
+
+	changeComp(isGreater = false) {
 		if (this.isZero()) return;
-		const temp = eval(this.value + this.getComp() + this.step);
+		const temp = eval(this.value + this.getComp(isGreater) + this.step);
 		this.setValue(temp);
 	}
 
@@ -76,7 +78,7 @@ class Counter {
 
 		const temp = this.itemObj.value;
 		temp[0] = this.value;
-		this.itemObj.temp;
+		this.itemObj.value = temp;
 	}
 
 	setStep(value) {
@@ -98,7 +100,7 @@ class Counter {
 	}
 
 	reset() {
-		new ModalConfirm('Вы точно хотите сбросить счётчик?', e => {
+		new ModalConfirm('Вы точно хотите сбросить значение счётчика?', e => {
 			if (e) this.setValue(0);
 		}, true);
 	}
