@@ -72,6 +72,11 @@
 	border-radius: 100vh;
 }
 
+.counter-step::-webkit-outer-spin-button,
+.counter-step::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
 .board-content>.counter-options select>option {
 	background: var(--main-bg);
 }
