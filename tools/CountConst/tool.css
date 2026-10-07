@@ -1,0 +1,48 @@
+.board-content {
+	gap: var(--main-margin-half);
+}
+
+.board-content>div {
+	padding: var(--main-margin);
+	box-sizing: border-box;
+	border-radius: var(--main-margin-half);
+	display: flex;
+}
+
+.board-content>.counter-main {
+	flex-direction: column;
+	gap: var(--main-margin-half);
+	justify-content: center;
+	align-items: center;
+}
+
+.board-content>.counter-main>header {
+	font-size: 10vh;
+}
+
+.board-content>.counter-main>footer {
+	display: flex;
+	gap: var(--main-margin-half);
+}
+
+.board-content>.counter-main>footer>button {
+	border: 1px solid var(--main-color);
+	background: none;
+	color: var(--main-color);
+	padding: calc(var(--main-margin-half) / 2) calc(var(--main-margin) * 1.5);
+	font-size: 16px;
+	border-radius: 100vh;
+	cursor: pointer;
+	transition: var(--main-tr);
+}
+
+.board-content>.counter-main>footer>button:hover {
+	background: var(--main-color);
+	color: #000;
+}
+
+.board-content>.counter-main>footer>button:hover:active {
+	opacity: .5;
+}
+
+
