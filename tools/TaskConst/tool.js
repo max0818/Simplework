@@ -119,6 +119,13 @@ class Task {
 			if (e) {
 				this.title = e;
 				this.titleElem.textContent = e;
+
+				const temp = this.itemObj.value;
+
+				const item = temp[this.isDone ? 2 : 1].find(i => i.id === this.id);
+				if (item) item.title = e;
+
+				this.itemObj.value = temp;
 			} else if (e?.length < 1) {
 				this.changeTitle('Название не может быть пустым\n\nВведите новое название задачи', defaultValue);
 			}
