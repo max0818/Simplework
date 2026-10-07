@@ -15,8 +15,8 @@ Board.content = `
 		<div>
 			<div>Режим</div>
 			<div>
-				<select value="standard" class="counter-mode">
-					<option value="standard">Обычный</option>
+				<select class="counter-mode">
+					<option value="standard" selected>Обычный</option>
 					<option value="mult">Умножение</option>
 					<option value="exp">Возведение</option>
 				</select>
