@@ -51,17 +51,6 @@ class Main {
 
 	static copy(...args) {
 		if (args.length > 0) {
-			if (!this.copyMessage) {
-				this.copyMessage = true;
-
-				const temp = document.createElement('div');
-				temp.classList.add('copy-message');
-				temp.textContent = 'Скопировано!';
-				document.body.appendChild(temp);
-
-				setTimeout(() => this.copyMessage = false, 2000);
-			}
-
 			let text = '';
 
 			for (let i = 0; i < args.length; i++) {
