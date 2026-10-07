@@ -9,17 +9,22 @@ Board.content = `
 	</div>
 	<div class="glass counter-options">
 		<div>
-			<div>Шаг</div>
-			<div><input placeholder="0" value="1" type="number" class="counter-step"></div>
-		</div>
-		<div>
-			<div>Режим</div>
 			<div>
-				<select class="counter-mode">
-					<option value="standard" selected>Обычный</option>
-					<option value="mult">Умножение</option>
-					<option value="exp">Возведение</option>
-				</select>
+				<div>Шаг</div>
+				<div><input placeholder="0" value="1" type="number" class="counter-step"></div>
+			</div>
+			<div>
+				<div>Режим</div>
+				<div>
+					<select class="counter-mode">
+						<option value="standard" selected>Обычный</option>
+						<option value="mult">Умножение</option>
+						<option value="exp">Возведение</option>
+					</select>
+				</div>
+			</div>
+			<div>
+				<button>Сбросить</button>
 			</div>
 		</div>
 	</div>

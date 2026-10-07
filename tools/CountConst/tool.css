@@ -7,14 +7,14 @@
 	box-sizing: border-box;
 	border-radius: var(--main-margin-half);
 	display: flex;
-	justify-content: center;
-	align-items: center;
-	overflow: hidden;
 }
 
 .board-content>.counter-main {
 	flex-direction: column;
 	gap: var(--main-margin-half);
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
 }
 
 .board-content>.counter-main>header {
@@ -26,7 +26,7 @@
 	gap: var(--main-margin-half);
 }
 
-.board-content>.counter-main>footer>button {
+.board-content button {
 	border: 1px solid var(--main-color);
 	background: none;
 	color: var(--main-color);
@@ -41,22 +41,28 @@
 	padding: calc(var(--main-margin-half) / 2) var(--main-margin);
 }
 
-.board-content>.counter-main>footer>button:hover {
+.board-content button:hover {
 	background: var(--main-color);
 	color: #000;
 }
 
-.board-content>.counter-main>footer>button:hover:active {
+.board-content button:hover:active {
 	opacity: .5;
 }
 
-.board-content>.counter-options {
-	gap: var(--main-margin);
+.board-content>.counter-options>div {
+	display: flex;
+	flex-direction: column;
+	gap: var(--main-margin-half);
 
 	--input-width: 200px;
 }
 
-.board-content>.counter-options>div>div:first-child {
+.board-content>.counter-options>div>div:last-child {
+	margin-top: var(--main-margin);
+}
+
+.board-content>.counter-options>div>div>div:first-child {
 	padding-left: var(--main-margin-half);
 	box-sizing: border-box;
 }
