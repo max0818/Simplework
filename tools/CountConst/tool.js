@@ -3,6 +3,7 @@ Board.content = `
 		<header class="counter">0</header>
 		<footer>
 			<button class="lessBtn">-</button>
+			<button class="copyBtn">📄</button>
 			<button class="greaterBtn">+</button>
 		</footer>
 	</div>

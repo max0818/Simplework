@@ -7,13 +7,14 @@
 	box-sizing: border-box;
 	border-radius: var(--main-margin-half);
 	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
 }
 
 .board-content>.counter-main {
 	flex-direction: column;
 	gap: var(--main-margin-half);
-	justify-content: center;
-	align-items: center;
 }
 
 .board-content>.counter-main>header {
@@ -36,6 +37,10 @@
 	transition: var(--main-tr);
 }
 
+.board-content>.counter-main>footer>.copyBtn {
+	padding: calc(var(--main-margin-half) / 2) var(--main-margin);
+}
+
 .board-content>.counter-main>footer>button:hover {
 	background: var(--main-color);
 	color: #000;
@@ -45,4 +50,28 @@
 	opacity: .5;
 }
 
+.board-content>.counter-options {
+	gap: var(--main-margin);
 
+	--input-width: 200px;
+}
+
+.board-content>.counter-options>div>div:first-child {
+	padding-left: var(--main-margin-half);
+	box-sizing: border-box;
+}
+
+.board-content>.counter-options input,
+.board-content>.counter-options select {
+	width: var(--input-width);
+	border: 1px solid var(--main-color);
+	background: none;
+	color: var(--main-color);
+	padding: calc(var(--main-margin-half) / 2) var(--main-margin);
+	outline: none;
+	border-radius: 100vh;
+}
+
+.board-content>.counter-options select>option {
+	background: var(--main-bg);
+}
