@@ -7,7 +7,6 @@
 .board-content .list {
 	padding: var(--main-margin-half);
 	box-sizing: border-box;
-	background: var(--main-bg);
 	border-radius: var(--main-margin-half);
 }
 
