@@ -1,6 +1,6 @@
 Board.content = `
 	<div class="glass counter-main">
-		<header class="counter">0</header>
+		<header class="counter-value">0</header>
 		<footer>
 			<button class="lessBtn">-</button>
 			<button class="copyBtn">📄</button>
