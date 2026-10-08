@@ -1,16 +1,16 @@
 class IdManager {
-	static count = 0;
+	constructor(itemObj) {
+		this.count = 0;
 
-	static init(itemObj) {
 		const temp = itemObj.value;
 
 		if (temp.length > 0) this.count = temp[0];
-		else itemObj.value = [this.count, [], []];
+		else itemObj.value = [0, [], []];
 
 		this.itemObj = itemObj;
 	}
 
-	static getNewId() {
+	getNewId() {
 		this.count++;
 
 		const temp = this.itemObj.value;
@@ -36,7 +36,9 @@ class Task {
 		this.listDone = listDone;
 		this.count = count;
 
-		this.id = id ?? IdManager.getNewId();
+		this.IdManager = new IdManager(this.itemObj);
+
+		this.id = id ?? this.IdManager.getNewId();
 		this.title = title;
 		this.isDone = isDone;
 
@@ -152,7 +154,7 @@ class Task {
 		if (temp.length > 0) {
 			temp[1].forEach(e => new Task(itemObj, listInPr, listDone, count, e.title, e.id));
 			temp[2].forEach(e => new Task(itemObj, listInPr, listDone, count, e.title, e.id, true));
-		} else itemObj.value = [IdManager.count, [], []];
+		} else itemObj.value = [0, [], []];
 	}
 
 	static addTask(itemObj, listInPr, listDone, count, title = 'Введите название задачи') {
@@ -181,8 +183,6 @@ Board.onInit = e => {
 	const listDone = e.main.querySelector('.list-done');
 	const countSpan = e.main.querySelector('.count');
 	const addBtn = e.main.querySelector('.addBtn');
-
-	IdManager.init(e.itemObj);
 
 	Task.init(e.itemObj, listInPr, listDone, countSpan);
 
