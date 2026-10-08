@@ -1,26 +1,3 @@
-class IdManager {
-	constructor(itemObj) {
-		this.count = 0;
-
-		const temp = itemObj.value;
-
-		if (temp.length > 0) this.count = temp[0];
-		else itemObj.value = [0, [], []];
-
-		this.itemObj = itemObj;
-	}
-
-	getNewId() {
-		this.count++;
-
-		const temp = this.itemObj.value;
-		temp[0] = this.count;
-		this.itemObj.value = temp;
-
-		return this.count;
-	}
-}
-
 class Task {
 	constructor(itemObj, listInPr, listDone, count, title, id, isDone) {
 		if (
@@ -36,13 +13,18 @@ class Task {
 		this.listDone = listDone;
 		this.count = count;
 
-		this.IdManager = new IdManager(this.itemObj);
-
-		this.id = id ?? this.IdManager.getNewId();
+		this.id = id ?? this.getNewId();
 		this.title = title;
 		this.isDone = isDone;
 
 		this.init();
+	}
+
+	getNewId() {
+		const temp = this.itemObj.value;
+		let id = ++temp[0];
+		this.itemObj.value = temp;
+		return id;
 	}
 
 	save() {
