@@ -89,7 +89,7 @@ class logItem {
 	static getDate() {
 		const temp = new Date();
 
-		const hours = temp.getHours();
+		const hours = this.getDateComp(temp.getHours());
 		const minutes = this.getDateComp(temp.getMinutes());
 		const seconds = this.getDateComp(temp.getSeconds());
 
