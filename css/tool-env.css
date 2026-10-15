@@ -30,6 +30,7 @@
 /* === Верхняя панель === */
 
 section>header {
+	height: var(--header-height);
 	box-sizing: border-box;
 	padding: 0 var(--main-margin);
 }
@@ -89,8 +90,7 @@ section>main>div>hr {
 	z-index: 1;
 }
 
-#pinned-list:empty,
-#pinned-list:empty::before {
+#pinned-list:empty {
 	display: none;
 }
 
@@ -101,7 +101,7 @@ section>main>div>hr {
 	display: none;
 }
 
-#pinned-list:empty + #item-list:empty::before,
+#pinned-list:empty + hr + #item-list:empty::before,
 main>div:has(>#item-list:not(:empty)):has(>#pinned-list:not(:empty))>hr {
 	display: block;
 }
