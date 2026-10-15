@@ -322,19 +322,12 @@ main>div article>div {
 }
 
 .board-header>div:first-child {
-	position: relative;
 	overflow: hidden;
 	justify-content: start;
-}
-
-.board-header>div:first-child::after {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-	height: 100%;
-	width: 100%;
-	background: linear-gradient(90deg, #0000, #0000, #0000, var(--main-bg));
+	background: linear-gradient(90deg, var(--main-color), var(--main-color), #0000);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
 }
 
 /* Содержимое */
