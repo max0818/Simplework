@@ -82,8 +82,9 @@ section>main>div>hr {
 	position: sticky;
 	top: var(--header-height);
 	content: 'Закреплённые';
-	font-weight: 550;
-	backdrop-filter: blur(75px);
+	font-weight: 550;/*
+	backdrop-filter: blur(75px);*/
+	background: var(--main-bg);
 	box-sizing: border-box;
 	padding: calc(var(--main-margin-half) / 4) var(--main-margin-half);
 	color: var(--main-color-alt);
