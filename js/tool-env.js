@@ -479,23 +479,23 @@ class ModalConfirm extends Modal {
 		this.modalTitle = this.modalWindow.querySelector('.modal-title');
 		const buttons = this.modalWindow.querySelectorAll('button');
 
-		this.yesBtn = buttons[0];
-		this.noBtn = buttons[1];
+		this.noBtn = buttons[0];
+		this.yesBtn = buttons[1];
 
 		this.modalTitle.innerText = this.title;
 
+		this.noBtn.onclick = () => this.close();
 		this.yesBtn.onclick = () => this.close(true);
-		this.noBtn.onclick = () => this.close(false);
 
 		log('Модальный выбор инициализирован');
 	}
 
 	getButtons() {
-		if (this.isYesNo) return ['Да', 'Нет'];
-		return ['OK', 'Отмена'];
+		if (this.isYesNo) return ['Нет', 'Да'];
+		return ['Отмена', 'OK'];
 	}
 
-	close(e) {
+	close(e = false) {
 		super.close();
 		this.callback(e);
 	}
@@ -524,8 +524,8 @@ class ModalPrompt extends Modal {
 				<input autofocus>
 			</div>
 			<div class="modal-options">
-				<button>Ввод</button>
 				<button>Отмена</button>
+				<button>Ввод</button>
 			</div>
 		`;
 
@@ -535,8 +535,8 @@ class ModalPrompt extends Modal {
 
 		this.input.value = this.defaultValue;
 
-		this.okBtn = buttons[0];
-		this.cancelBtn = buttons[1];
+		this.cancelBtn = buttons[0];
+		this.okBtn = buttons[1];
 
 		this.modalTitle.innerText = this.title;
 
