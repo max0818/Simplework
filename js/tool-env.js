@@ -41,8 +41,7 @@ class ToolManager {
 		this.pinnedList = temp.querySelector('#pinned-list');
 		this.itemList = temp.querySelector('#item-list');
 
-		about.onclick = () => alert(`
-${document.title}
+		about.onclick = () => new ModalAlert(`${document.title}
 
 © 2026 max0818`);
 
