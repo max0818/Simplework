@@ -36,7 +36,7 @@ class Counter {
 	}
 
 	copy() {
-		Main.copy(this.value);
+		Utils.copy(this.value);
 	}
 
 	greater() {

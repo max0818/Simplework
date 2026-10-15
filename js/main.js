@@ -1,9 +1,4 @@
-document.oncontextmenu = e => e.preventDefault();
-
 class Main {
-	static debugMode = false;
-	static debugCounter = 0;
-
 	static save(key, string) {
 		localStorage.setItem(key, string);
 	}
@@ -19,7 +14,9 @@ class Main {
 	static loadObj(key) {
 		return JSON.parse(this.load(key) || '[]');
 	}
+}
 
+class Utils {
 	static removeItemInArray(array = [], index = 0) {
 		const temp = [];
 
@@ -28,10 +25,6 @@ class Main {
 		}
 
 		return temp;
-	}
-
-	static setDebugMode(on = false) {
-		this.debugMode = on;
 	}
 
 	static escapeHTML(string) {
@@ -67,8 +60,11 @@ class Main {
 }
 
 class Log {
+	static debugMode = false;
+	static debugCounter = 0;
+
 	static send(msg) {
-		if (!Main.debugMode || !msg) return;
+		if (!this.debugMode || !msg) return;
 
 		const logMsg = `(DEBUG) [${this.getCount()}] [${this.getTime()}] ${msg}`;
 
@@ -102,8 +98,8 @@ class Log {
 	}
 
 	static getCount() {
-		const count = Main.debugCounter;
-		++Main.debugCounter;
+		const count = this.debugCounter;
+		++this.debugCounter;
 
 		return this.autoFormatCounter(count);
 	}
@@ -116,4 +112,4 @@ class Log {
 function log(msg) {Log.send(msg)}
 function error(msg) {Log.error(msg)}
 
-Main.setDebugMode();
+Log.debugMode = true;

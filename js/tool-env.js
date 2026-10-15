@@ -174,7 +174,7 @@ class ItemSystem {
 
 		for (let i = 0; i < tempList.length; i++) {
 			if (tempList[i].title === this.title) {
-				tempList = Main.removeItemInArray(tempList, i);
+				tempList = Utils.removeItemInArray(tempList, i);
 				Main.saveObj(ToolManager.title, tempList);
 				this.removeListeners.forEach(callback => callback());
 				return true;
@@ -268,7 +268,7 @@ class ItemList {
 
 		this.item = document.createElement('article');
 		this.item.innerHTML = `
-			<h3>${Main.escapeHTML(this.itemObj.title)}</h3>
+			<h3>${Utils.escapeHTML(this.itemObj.title)}</h3>
 			<div class="item-options option-buttons">
 				<button>📌</button>
 				<button title="Переименовать">✏️</button>
@@ -590,7 +590,7 @@ class Board extends Overlay {
 		this.overlayBody.innerHTML = `
 			<header class="board-header option-buttons">
 				<div>
-					<h2 class="board-title">${Main.escapeHTML(this.itemObj.title)}</h2>
+					<h2 class="board-title">${Utils.escapeHTML(this.itemObj.title)}</h2>
 				</div>
 				<div>
 					<button class="board-close">❌</button>

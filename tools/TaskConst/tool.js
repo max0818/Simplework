@@ -55,7 +55,7 @@ class Task {
 				<button class="task-btn"></button>
 			</div>
 			<div class="task-title">
-				<span class="task-title-value">${Main.escapeHTML(this.title)}</span>
+				<span class="task-title-value">${Utils.escapeHTML(this.title)}</span>
 			</div>
 			<div class="option-buttons">
 				<button class="task-remove">🗑️</button>
