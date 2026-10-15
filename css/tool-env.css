@@ -60,7 +60,7 @@ section>header img {
 /* === Содержимое === */
 
 section>main>div {
-	padding: calc(var(--main-margin) + var(--header-height)) var(--main-margin-half);
+	padding: calc(var(--main-margin-half) + var(--header-height) + 2px) var(--main-margin-half);
 	gap: var(--main-margin-half);
 }
 
@@ -82,8 +82,7 @@ section>main>div>hr {
 	position: sticky;
 	top: var(--header-height);
 	content: 'Закреплённые';
-	font-weight: 550;/*
-	backdrop-filter: blur(75px);*/
+	font-weight: 550;
 	background: var(--main-bg);
 	box-sizing: border-box;
 	padding: calc(var(--main-margin-half) / 4) var(--main-margin-half);
