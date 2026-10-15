@@ -1,0 +1,45 @@
+
+
+.log-panel {
+	position: fixed;
+	bottom: var(--header-height);
+	left: 0;
+	width: calc(100% - var(--scroll-width));
+	display: flex;
+	justify-content: center;
+}
+
+.log-panel>div {
+	display: flex;
+	gap: var(--main-margin-half);
+	padding: 4px;
+	border-radius: 100vh;
+}
+
+.log-panel button {
+	border-radius: 100vh;
+	border: none;
+	background: none;
+	color: var(--main-color);
+	padding: calc(var(--main-margin-half) / 2) var(--main-margin-half);
+	cursor: pointer;
+	transition: var(--main-tr);
+}
+
+.log-panel button:hover {
+	background: var(--main-bg-alt);
+}
+
+.log-panel button:hover:active {
+	opacity: .5;
+}
+
+.log-panel input {
+	min-width: 200px;
+	width: 42vw;
+	border: none;
+	outline: none;
+	padding: var(--main-margin-half) 0;
+	background: none;
+	color: var(--main-color);
+}
