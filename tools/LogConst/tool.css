@@ -1,5 +1,5 @@
 .board-content {
-	/**/
+	padding-bottom: calc(var(--main-margin) * 3 + var(--header-height));
 }
 
 .log-list {
@@ -28,6 +28,14 @@
 	display: flex;
 	justify-content: start;
 	align-items: center;
+}
+
+.log-item>.log-num {
+	opacity: .75;
+}
+
+.log-item>.log-date {
+	opacity: .5;
 }
 
 .log-item>.log-options {
@@ -60,6 +68,7 @@
 	gap: var(--main-margin-half);
 	padding: 4px;
 	border-radius: 100vh;
+	background: var(--main-bg);
 }
 
 .log-panel button {
