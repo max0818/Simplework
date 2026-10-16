@@ -1,6 +1,7 @@
 const about = document.querySelector('h2');
 const toolList = document.getElementById('tool-list');
 
+about.title = document.title;
 about.onclick = () => alert(`
 ${document.title}
 
@@ -18,6 +19,7 @@ class ListManager {
 		`;
 
 		item.href = this.getHref(title) + '/main.html';
+		item.title = title;
 
 		toolList.appendChild(item);
 	}

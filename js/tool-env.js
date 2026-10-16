@@ -23,7 +23,7 @@ class ToolManager {
 		const temp = document.createElement('section');
 		temp.innerHTML = `
 			<header class="glass">
-				<span>
+				<span title="${document.title}">
 					<div><img src="${this.getIcon()}" alt="${document.title}"></div>
 					<h2>${document.title}</h2>
 				</span>
@@ -61,8 +61,8 @@ class ToolManager {
 		const temp = document.createElement('div');
 		temp.classList.add('controls');
 		temp.innerHTML = `
-			<button>📥</button>
-			<button>+</button>
+			<button title="Импорт">📥</button>
+			<button title="Добавить">+</button>
 		`;
 
 		const buttons = temp.querySelectorAll('button');
@@ -268,7 +268,7 @@ class ItemList {
 
 		this.item = document.createElement('article');
 		this.item.innerHTML = `
-			<h3>${Utils.escapeHTML(this.itemObj.title)}</h3>
+			<h3 title="${Utils.escapeHTML(this.itemObj.title)}">${Utils.escapeHTML(this.itemObj.title)}</h3>
 			<div class="item-options option-buttons">
 				<button>📌</button>
 				<button title="Переименовать">✏️</button>
@@ -292,7 +292,10 @@ class ItemList {
 		this.exportBtn.onclick = () => this.exportItem();
 		this.removeBtn.onclick = () => this.removeItem();
 
-		this.itemObj.onTitleChange(e => this.h3.textContent = e);
+		this.itemObj.onTitleChange(e => {
+			this.h3.textContent = e;
+			this.h3.title = e;
+		});
 
 		for (let i of buttons) {
 			const temp = i.onclick;
@@ -590,7 +593,7 @@ class Board extends Overlay {
 		this.overlayBody.innerHTML = `
 			<header class="board-header option-buttons">
 				<div>
-					<h2 class="board-title">${Utils.escapeHTML(this.itemObj.title)}</h2>
+					<h2 class="board-title" title="${Utils.escapeHTML(this.itemObj.title)}">${Utils.escapeHTML(this.itemObj.title)}</h2>
 				</div>
 				<div>
 					<button class="board-close">❌</button>
@@ -623,7 +626,10 @@ class Board extends Overlay {
 		exportBtn.onclick = this.buttons[2].onclick;
 		removeBtn.onclick = this.buttons[3].onclick;
 
-		this.itemObj.onTitleChange(e => title.textContent = e);
+		this.itemObj.onTitleChange(e => {
+			title.textContent = e;
+			title.title = e;
+		});
 		this.itemObj.onRemove(() => this.close());
 
 		Board.onInit({
