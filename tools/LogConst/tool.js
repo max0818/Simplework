@@ -1,5 +1,5 @@
 class LogItem {
-	constructor(title) {
+	set(title) {
 		if (!title) return;
 
 		this.num = 1;
@@ -12,7 +12,13 @@ class LogItem {
 
 		this.init();
 	}
-	
+
+	get(title) {
+		if (!title) return;
+
+		//
+	}
+
 	init() {
 		this.item = document.createElement('div');
 		this.item.classList.add('log-item');
@@ -125,14 +131,15 @@ Board.onInit = e => {
 
 	sendBtn.onclick = () => {
 		if (!logInput.value) {
-			new ModalAlert('Название не должно быть пустым!');
+			new ModalAlert('Пункт не должен быть пустым!');
 			return;
 		}
 
-		const temp = new LogItem(logInput.value);
+		const temp = new LogItem();
+		temp.set(logInput.value);
 		logInput.value = '';
 
-		temp.addListener('onRemove', e => alert(e));
+		temp.addListener('onRemove', e => console.log(e));
 
 		logList.appendChild(temp.item);
 	};
