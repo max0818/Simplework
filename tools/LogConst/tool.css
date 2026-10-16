@@ -1,11 +1,6 @@
 .board-content {
-	padding-bottom: calc(var(--main-margin) * 3 + var(--header-height));
-}
-
-.log-list {
-	display: flex;
-	flex-direction: column;
 	gap: var(--main-margin-half);
+	padding-bottom: calc(var(--main-margin) * 3 + var(--header-height));
 }
 
 .log-item {
@@ -26,19 +21,26 @@
 
 .log-item>div {
 	display: flex;
-	justify-content: start;
-	align-items: center;
 }
 
 .log-item>.log-num {
+	position: sticky;
+	top: var(--main-margin-half);
+	height: max-content;
 	opacity: .75;
 }
 
 .log-item>.log-date {
+	position: sticky;
+	top: var(--main-margin-half);
+	height: max-content;
 	opacity: .5;
 }
 
 .log-item>.log-options {
+	position: sticky;
+	top: var(--main-margin-half);
+	height: max-content;
 	gap: var(--main-margin-half);
 }
 

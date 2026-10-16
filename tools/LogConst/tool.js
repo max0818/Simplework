@@ -112,7 +112,6 @@ class LogItem {
 }
 
 Board.content = `
-	<div class="log-list"></div>
 	<div class="log-panel">
 		<div class="glass">
 			<button class="findBtn" title="Найти">🔍</button>
@@ -122,7 +121,6 @@ Board.content = `
 	</div>
 `;
 Board.onInit = e => {
-	const logList = e.main.querySelector('.log-list');
 	const findBtn = e.main.querySelector('.findBtn');
 	const logInput = e.main.querySelector('.log-input');
 	const sendBtn = e.main.querySelector('.sendBtn');
@@ -141,6 +139,6 @@ Board.onInit = e => {
 
 		temp.addListener('onRemove', e => console.log(e));
 
-		logList.appendChild(temp.item);
+		e.main.appendChild(temp.item);
 	};
 };
