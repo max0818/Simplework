@@ -64,8 +64,6 @@
 	height: 100%;
 	width: 100%;
 	display: flex;
-	justify-content: start;
-	align-items: center;
 }
 
 .board-content .task>:first-child,
@@ -82,6 +80,8 @@
 }
 
 .board-content .task .task-remove {
+	position: sticky;
+	top: var(--main-margin-half);
 	opacity: 0;
 }
 
@@ -90,7 +90,8 @@
 }
 
 .board-content .task .task-btn {
-	position: relative;
+	position: sticky;
+	top: var(--main-margin-half);
 	height: 20px;
 	width: 20px;
 	border: 1px solid var(--main-bg-alt2);
@@ -152,9 +153,9 @@
 
 .board-content .task-title>span {
 	width: 100%;
-	white-space: nowrap;
 	overflow: hidden;
-	text-overflow: ellipsis;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 
 .board-content .list-done .task-title>span {

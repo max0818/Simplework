@@ -55,10 +55,10 @@ class Task {
 				<button class="task-btn"></button>
 			</div>
 			<div class="task-title">
-				<span class="task-title-value">${Utils.escapeHTML(this.title)}</span>
+				<span class="task-title-value" title="${Utils.escapeHTML(this.title)}">${Utils.escapeHTML(this.title)}</span>
 			</div>
 			<div class="option-buttons">
-				<button class="task-remove">🗑️</button>
+				<button class="task-remove" title="Удалить">🗑️</button>
 			</div>
 		`;
 
@@ -103,6 +103,7 @@ class Task {
 			if (e) {
 				this.title = e;
 				this.titleElem.textContent = e;
+				this.titleElem.title = e;
 
 				const temp = this.itemObj.value;
 
@@ -158,7 +159,7 @@ Board.content = `
 		</summary>
 		<div class="list-done"></div>
 	</details>
-	<div class="controls"><button class="addBtn">+</button></div>
+	<div class="controls"><button class="addBtn" title="Добавить">+</button></div>
 `;
 Board.onInit = e => {
 	const listInPr = e.main.querySelector('.list-inPr');

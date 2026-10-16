@@ -192,8 +192,8 @@ main>div article>div {
 .modal-window {
 	min-height: 15vh;
 	min-width: 20vw;
-	max-height: 100vh;
-	max-width: 80vw;
+	max-height: calc(100vh - var(--main-margin) * 4);
+	max-width: calc(100vw - var(--main-margin) * 4);
 	padding: var(--main-margin);
 	border-radius: var(--main-margin);
 	background: var(--main-bg);
@@ -224,7 +224,7 @@ main>div article>div {
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	word-break: break-word;
-	overflow: hidden;
+	overflow-x: hidden;
 	font-size: 20px;
 	user-select: text;
 }

@@ -1,9 +1,9 @@
-class logItem {
+class LogItem {
 	constructor(title) {
 		if (!title) return;
 
 		this.num = 1;
-		this.date = logItem.getDate();
+		this.date = LogItem.getDate();
 		this.title = title;
 
 		this.listeners = {
@@ -48,7 +48,7 @@ class logItem {
 	}
 
 	updateDate() {
-		const temp = logItem.getDate();
+		const temp = LogItem.getDate();
 		this.date = temp;
 		this.dateDiv.textContent = `[${temp}]`;
 	}
