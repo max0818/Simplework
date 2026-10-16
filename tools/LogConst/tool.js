@@ -157,8 +157,8 @@ class LogItem {
 				if (e === this.title) {
 					this.rename('Название не должно совпадать', defaultValue);
 				} else {
-					this.updateTitle(e);
 					this.updateDate();
+					this.updateTitle(e);
 				}
 			} else if (e?.length < 1) {
 				this.rename('Название не может быть пустым', '');
