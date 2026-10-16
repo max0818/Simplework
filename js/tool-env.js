@@ -89,8 +89,10 @@ class ToolManager {
 		new ModalPrompt(title, e => {
 			if (e) {
 				if (ItemSystem.getObj(e)) {
-					this.create('Пункт с данным названием уже существует.\n\nВведите другое название пункта', e);
+					this.create('Пункт с данным названием уже существует', e);
 				} else this.set(e);
+			} else if (e?.length < 1) {
+				this.create('Название не может быть пустым!');
 			}
 		}, defaultValue);
 	}

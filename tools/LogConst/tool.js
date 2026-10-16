@@ -109,9 +109,9 @@ Board.content = `
 	<div class="log-list"></div>
 	<div class="log-panel">
 		<div class="glass">
-			<button class="findBtn">🔍</button>
+			<button class="findBtn" title="Найти">🔍</button>
 			<input class="log-input" placeholder="Содержимое пункта">
-			<button class="sendBtn">⬆️</button>
+			<button class="sendBtn" title="Отправить">⬆️</button>
 		</div>
 	</div>
 `;
@@ -124,8 +124,16 @@ Board.onInit = e => {
 	findBtn.onclick = () => new ModalAlert('WIP');
 
 	sendBtn.onclick = () => {
-		const temp = new logItem(logInput.value);
+		if (!logInput.value) {
+			new ModalAlert('Название не должно быть пустым!');
+			return;
+		}
+
+		const temp = new LogItem(logInput.value);
+		logInput.value = '';
+
 		temp.addListener('onRemove', e => alert(e));
+
 		logList.appendChild(temp.item);
 	};
 };
