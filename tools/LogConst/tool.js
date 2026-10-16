@@ -1,14 +1,55 @@
+class LogManager {
+	constructor(itemObj) {
+		this.itemObj = itemObj;
+		this.init();
+	}
+
+	init() {
+		let temp = this.itemObj.value;
+
+		if (temp.length < 1) {
+			temp = [1, []];
+			this.itemObj.value = temp;
+		}
+	}
+
+	newNum() {
+		const temp = this.itemObj.value;
+		const num = temp[0]++;
+		this.itemObj.value = temp;
+		return num;
+	}
+
+	add(item) {
+		const temp = this.itemObj.value;
+
+		temp[1].push({
+			num: item.num,
+			date: item.date,
+			title: item.title
+		});
+
+		this.itemObj.value = temp;
+	}
+
+	setByNum() {
+		//
+	}
+}
+
 class LogItem {
-	set(title) {
-		if (!title) return;
-
-		this.num = 1;
-		this.date = LogItem.getDate();
-		this.title = title;
-
+	constructor() {
 		this.listeners = {
 			onRemove: []
 		};
+	}
+	
+	set(title, num) {
+		if (!title) return;
+
+		this.num = num;
+		this.date = LogItem.getDate();
+		this.title = title;
 
 		this.init();
 	}
@@ -124,6 +165,7 @@ Board.onInit = e => {
 	const findBtn = e.main.querySelector('.findBtn');
 	const logInput = e.main.querySelector('.log-input');
 	const sendBtn = e.main.querySelector('.sendBtn');
+	const LogMan = new LogManager(e.itemObj);
 
 	findBtn.onclick = () => new ModalAlert('WIP');
 
@@ -134,7 +176,7 @@ Board.onInit = e => {
 		}
 
 		const temp = new LogItem();
-		temp.set(logInput.value);
+		temp.set(logInput.value, LogMan.newNum());
 		logInput.value = '';
 
 		temp.addListener('onRemove', e => console.log(e));
