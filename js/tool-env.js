@@ -619,6 +619,7 @@ class Board extends Overlay {
 		const exportBtn = this.overlayBody.querySelector('.exportBtn');
 		const removeBtn = this.overlayBody.querySelector('.removeBtn');
 
+		this.parent = this.overlayBody.querySelector('.board-main');
 		this.main = this.overlayBody.querySelector('.board-content');
 
 		closeBtn.onclick = () => this.close();
@@ -636,6 +637,7 @@ class Board extends Overlay {
 
 		Board.onInit({
 			itemObj: this.itemObj,
+			parent: this.parent,
 			main: this.main
 		});
 
