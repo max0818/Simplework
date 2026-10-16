@@ -3,6 +3,9 @@ class LogManager {
 		this.itemObj = e.itemObj;
 		this.parent = e.parent;
 		this.main = e.main;
+
+		this.listeners = [];
+
 		this.init();
 	}
 
@@ -20,8 +23,15 @@ class LogManager {
 	createItem(title, num, date) {
 		const temp = new LogItem(title, num, date);
 
+		const idx = this.onRemoveItem(e => {
+			temp.updateNum(e);
+			this.setByNum(temp);
+		});
 		temp.addListener('onChangeTitle', () => this.setByNum(temp));
-		temp.addListener('onRemove', e => console.log(e));
+		temp.addListener('onRemove', e => {
+			this.listeners = Utils.removeItemInArray(this.listeners, idx);
+			this.remove(e);
+		});
 
 		this.main.appendChild(temp.item);
 
@@ -52,14 +62,32 @@ class LogManager {
 	setByNum(item) {
 		const temp = this.itemObj.value;
 
-		for (let i = 0; i < temp[1].length; i++) {
-			if(temp[1][i].num === item.num) {
-				temp[1][i].date = item.date;
-				temp[1][i].title = item.title;
-			};
-		}
+		const idx = item.num - 1;
+		temp[1][idx].num = item.num;
+		temp[1][idx].date = item.date;
+		temp[1][idx].title = item.title;
 
 		this.itemObj.value = temp;
+	}
+
+	onRemoveItem(callback) {
+		this.listeners.push(callback);
+		return this.listeners.length - 1;
+	}
+
+	remove(num) {
+		const temp = this.itemObj.value;
+
+		--temp[0];
+
+		const idx = num - 1;
+		temp[1] = Utils.removeItemInArray(temp[1], idx);
+
+		this.itemObj.value = temp;
+
+		for (let i = idx; i < this.listeners.length; i++) {
+			this.listeners[i](i + 1);
+		}
 	}
 }
 
@@ -103,7 +131,11 @@ class LogItem {
 		this.renameBtn = buttons[1];
 		this.removeBtn = buttons[2];
 
-		this.copyBtn.onclick = () => Utils.copy(this.num, `[${this.date}]`, this.title);
+		this.copyBtn.onclick = () => Utils.copy(
+			this.num,
+			`[${this.date}]`,
+			`"${this.title}"`
+		);
 		this.renameBtn.onclick = () => this.rename();
 		this.removeBtn.onclick = () => this.remove();
 	}
