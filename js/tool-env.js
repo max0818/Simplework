@@ -92,7 +92,7 @@ class ToolManager {
 					this.create('Пункт с данным названием уже существует', e);
 				} else this.set(e);
 			} else if (e?.length < 1) {
-				this.create('Название не может быть пустым!');
+				this.create('Название не должно быть пустым!');
 			}
 		}, defaultValue);
 	}
