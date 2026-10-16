@@ -128,7 +128,7 @@ Board.onInit = e => {
 	findBtn.onclick = () => new ModalAlert('WIP');
 
 	sendBtn.onclick = () => {
-		if (!logInput.value) {
+		if (!logInput.value.trim()) {
 			new ModalAlert('Пункт не должен быть пустым!');
 			return;
 		}
