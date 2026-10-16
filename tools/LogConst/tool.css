@@ -63,6 +63,7 @@
 	width: calc(100% - var(--scroll-width));
 	display: flex;
 	justify-content: center;
+	z-index: 99;
 }
 
 .log-panel>div {
