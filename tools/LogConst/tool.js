@@ -1,7 +1,6 @@
 class LogManager {
 	constructor(e) {
 		this.itemObj = e.itemObj;
-		this.parent = e.parent;
 		this.main = e.main;
 
 		this.listeners = [];
@@ -35,7 +34,7 @@ class LogManager {
 
 		this.main.appendChild(temp.item);
 
-		this.parent.scrollTop = this.parent.scrollHeight;
+		this.main.parentElement.scrollTop = this.main.parentElement.scrollHeight;
 
 		return temp;
 	}
