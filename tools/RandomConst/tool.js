@@ -1,3 +1,6 @@
-const a = document.createElement('div');
-
-a.parentElement
+Board.content = `
+	//
+`;
+Board.onInit = e => {
+	//
+};
