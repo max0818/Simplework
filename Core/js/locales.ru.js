@@ -106,5 +106,21 @@
     'log.list_untitled': '(без названия)',
     'log.entries_count': '{n} {word}',
     'log.search_placeholder': 'Поиск по логам и записям...',
+
+	// CountConst
+    'count.new': '+ Новый счётчик',
+    'count.title_placeholder': 'Название счётчика',
+    'count.mode.standard': 'Стандартный (+ / −)',
+    'count.mode.multiplier': 'Множитель (× / ÷)',
+    'count.step_standard': 'Шаг',
+    'count.step_multiplier': 'Множитель',
+    'count.reset': 'Сбросить в 0',
+    'count.value_placeholder': 'Значение',
+    'count.empty_editor': 'Выберите счётчик слева или создайте новый',
+    'count.empty_list': 'Счётчиков пока нет',
+    'count.delete_confirm': 'Удалить счётчик «{name}»?',
+    'count.untitled': '(без названия)',
+    'count.err_div_zero': 'Делить на 0 нельзя',
+    'count.err_not_number': 'Введите число',
   });
 })();

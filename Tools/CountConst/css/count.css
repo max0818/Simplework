@@ -1,0 +1,221 @@
+.count-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.count-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.count-toolbar { display: flex; }
+.count-toolbar .btn { width: 100%; }
+
+.count-editor {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 400px;
+  position: sticky;
+  top: 76px;
+}
+
+.count-editor-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 60px 20px;
+  line-height: 1.5;
+}
+
+.count-editor-title {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.count-editor-title:focus { outline: none; border-bottom-color: var(--accent); }
+
+.count-editor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.count-editor-meta label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.count-step-input {
+  width: 100px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.count-step-input:focus { outline: none; border-color: var(--accent); }
+
+/* ===== Карточка счётчика в sidebar ===== */
+.count-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.count-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-card-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.count-card-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.count-card-mode {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ===== Большое значение в редакторе ===== */
+.count-value-box {
+  text-align: center;
+  padding: 24px 16px;
+  margin-bottom: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.count-value-display {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  word-break: break-all;
+}
+
+.count-value-edit {
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 8px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.count-value-edit:focus { outline: none; box-shadow: 0 0 0 2px rgba(76, 110, 245, 0.25); }
+
+.count-value-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ===== Кнопки действий ===== */
+.count-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.count-btn {
+  flex: 1;
+  max-width: 160px;
+  padding: 18px 16px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  transition: background 0.15s, transform 0.1s;
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.count-btn:hover { background: var(--border); }
+
+.count-btn:active { transform: scale(0.96); }
+
+.count-btn.apply {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.count-btn.apply:hover { background: var(--accent-hover); }
+
+.count-btn.apply.negative {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.count-btn.apply.negative:hover { background: var(--border); }
+
+.count-btn-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.count-btn.apply .count-btn-label { color: rgba(255,255,255,0.75); }
+.count-btn.apply.negative .count-btn-label { color: var(--text-muted); }
+
+/* ===== Нижние действия ===== */
+.count-editor-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.count-reset {
+  margin-left: auto;
+}
