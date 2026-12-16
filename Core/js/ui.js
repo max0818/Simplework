@@ -119,7 +119,7 @@
     function addChip(label, id, count, isActive, extra) {
       extra = extra || {};
       const chip = el('button', {
-        class: 'sw-chip' + (isActive ? ' active' : ''),
+        class: 'sw-chip' + (isActive ? ' active' : '') + (extra.virtual ? ' sw-chip-virtual' : ''),
         text: count != null ? label + ' (' + count + ')' : label
       });
       chip.addEventListener('click', () => opts.onSelect(id));
@@ -128,6 +128,11 @@
     }
 
     addChip(t('folders.all'), '__all__', opts.allCount, opts.activeFolderId === '__all__');
+
+    // Виртуальные встроенные папки (например, «Избранные» у задач)
+    (opts.virtualChips || []).forEach(vc => {
+      addChip(vc.label, vc.id, vc.count, opts.activeFolderId === vc.id, { virtual: true });
+    });
 
     if ((opts.noFolderCount || 0) > 0 || opts.activeFolderId === '__nofolder__') {
       addChip(t('folders.nofolder'), '__nofolder__', opts.noFolderCount, opts.activeFolderId === '__nofolder__');

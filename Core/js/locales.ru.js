@@ -68,6 +68,19 @@
     'import.done': 'Импортировано элементов: {n}',
     'import.done_single': 'Импортирован один элемент',
     'import.hub_only_all': 'В хабе можно импортировать только полный бэкап (.swb)',
-    'import.in_tool_hint': 'Откройте файл в соответствующем инструменте'
+    'import.in_tool_hint': 'Откройте файл в соответствующем инструменте',
+
+	// TaskConst
+    'task.new': '+ Новая задача',
+    'task.title_placeholder': 'Название задачи',
+    'task.note_placeholder': 'Описание (необязательно)',
+    'task.status.doing': 'В работе',
+    'task.status.done': 'Готово',
+    'task.pin': '⭐ В избранное',
+    'task.unpin': '⭐ Убрать из избранного',
+    'task.fav_folder': '⭐ Избранные',
+    'task.empty_editor': 'Выберите задачу слева или создайте новую',
+    'task.empty_list': 'Задач пока нет',
+    'task.delete_confirm': 'Удалить эту задачу?',
   });
 })();

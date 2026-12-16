@@ -207,3 +207,14 @@
 }
 
 .btn-danger:hover { background: var(--danger-hover); }
+
+.sw-chip-virtual {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+.sw-chip-virtual.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
