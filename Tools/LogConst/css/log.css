@@ -1,0 +1,202 @@
+.log-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.log-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.log-toolbar { display: flex; }
+.log-toolbar .btn { width: 100%; }
+
+.log-editor {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 400px;
+  position: sticky;
+  top: 76px;
+}
+
+.log-editor-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 60px 20px;
+  line-height: 1.5;
+}
+
+.log-editor-title {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.log-editor-title:focus { outline: none; border-bottom-color: var(--accent); }
+
+.log-editor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+/* ===== Карточка лога в sidebar ===== */
+.log-list-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.log-list-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-list-stats {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ===== Форма быстрого добавления ===== */
+.log-add-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  margin-bottom: 16px;
+}
+
+.log-add-level {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.9rem;
+  flex: 0 0 auto;
+}
+
+.log-add-input {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.log-add-input:focus { outline: none; border-color: var(--accent); }
+
+/* ===== Записи ===== */
+.log-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-entries-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 24px 0;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.log-entry {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border-left: 3px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-entry.level-info  { border-left-color: var(--accent); }
+.log-entry.level-warn  { border-left-color: var(--warning); }
+.log-entry.level-error { border-left-color: var(--danger); }
+
+.log-entry-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.log-entry-level {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.log-entry-ts {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.log-entry-del {
+  padding: 4px 8px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.log-entry-text {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 44px;
+}
+
+.log-entry-text:focus { outline: none; border-color: var(--accent); }
+
+/* ===== Экспорт/удалить лог ===== */
+.log-editor-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}

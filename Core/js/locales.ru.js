@@ -90,5 +90,21 @@
     'task.delete_task_confirm': 'Удалить задачу «{name}»?',
     'task.list_untitled': '(без названия)',
     'task.task_untitled': '(без названия)',
+
+	// LogConst
+    'log.new': '+ Новый лог',
+    'log.list_placeholder': 'Название лога',
+    'log.entry_placeholder': 'Текст события...',
+    'log.level.info': 'Инфо',
+    'log.level.warn': 'Внимание',
+    'log.level.error': 'Ошибка',
+    'log.empty_editor': 'Выберите лог слева или создайте новый',
+    'log.empty_list': 'Логов пока нет',
+    'log.empty_entries': 'Записей пока нет. Добавьте первое событие.',
+    'log.delete_list_confirm': 'Удалить лог «{name}» и все записи внутри?',
+    'log.delete_entry_confirm': 'Удалить эту запись?',
+    'log.list_untitled': '(без названия)',
+    'log.entries_count': '{n} {word}',
+    'log.search_placeholder': 'Поиск по логам и записям...',
   });
 })();

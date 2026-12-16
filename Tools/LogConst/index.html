@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Заметки — Simplework</title>
+  <title>Логи — Simplework</title>
   <script>
     (function () {
       try {
@@ -17,17 +17,31 @@
   </script>
   <link rel="stylesheet" href="../../Core/css/base.css">
   <link rel="stylesheet" href="../../Core/css/tool.css">
+  <link rel="stylesheet" href="../../Core/css/ui.css">
+  <link rel="stylesheet" href="./css/log.css">
 </head>
-<body data-tool="note">
+<body data-tool="log">
   <header class="tool-header">
     <a class="tool-back" href="../../index.html">← Хаб</a>
-    <h1 class="tool-title">📝 Заметки</h1>
+    <h1 class="tool-title">📋 Логи</h1>
     <div class="tool-actions">
+      <button id="btn-export-tool" class="btn btn-ghost">📤 Экспорт</button>
+      <button id="btn-import" class="btn btn-ghost">📥 Импорт</button>
       <button class="btn btn-ghost theme-toggle">🎨</button>
     </div>
   </header>
-  <main class="tool-main">
-    <p class="tool-empty">Скоро здесь будет интерфейс инструмента.</p>
+
+  <main class="tool-main log-layout">
+    <aside class="log-sidebar">
+      <div class="log-toolbar">
+        <button id="btn-new" class="btn btn-primary">+ Новый лог</button>
+      </div>
+      <div id="folders-bar" class="sw-chips"></div>
+      <input id="search" class="sw-input" placeholder="Поиск...">
+      <div id="sort-wrap"></div>
+      <div id="list" class="sw-list"></div>
+    </aside>
+    <section class="log-editor" id="editor"></section>
   </main>
 
   <script src="../../Core/js/ns.js"></script>
@@ -37,6 +51,10 @@
   <script src="../../Core/js/i18n.js"></script>
   <script src="../../Core/js/locales.ru.js"></script>
   <script src="../../Core/js/db.js"></script>
+  <script src="../../Core/js/folders.js"></script>
+  <script src="../../Core/js/exporter.js"></script>
+  <script src="../../Core/js/ui.js"></script>
   <script src="../../Core/js/tool-init.js"></script>
+  <script src="./js/log.js"></script>
 </body>
 </html>
