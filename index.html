@@ -5,21 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simplework</title>
   <script>
-    // Ранний анти-FOUC: применяем тему до первой отрисовки
     (function () {
       try {
         var s = JSON.parse(localStorage.getItem('sw.settings') || '{}');
         var mode = s.theme || 'auto';
-        var resolved = mode;
-        if (mode === 'auto') {
-          resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
+        var resolved = mode === 'auto'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : mode;
         document.documentElement.setAttribute('data-theme', resolved);
       } catch (e) {}
     })();
   </script>
   <link rel="stylesheet" href="Core/css/base.css">
   <link rel="stylesheet" href="Core/css/tool.css">
+  <link rel="stylesheet" href="Core/css/ui.css">
   <link rel="stylesheet" href="Hub/css/hub.css">
 </head>
 <body>
@@ -29,6 +28,8 @@
       <p class="hub-subtitle" id="hub-subtitle">Набор простых инструментов</p>
     </div>
     <div class="hub-actions">
+      <button id="hub-export-all" class="btn btn-ghost">📤 Экспорт всего</button>
+      <button id="hub-import" class="btn btn-ghost">📥 Импорт</button>
       <button id="hub-theme-btn" class="btn btn-ghost">🎨</button>
     </div>
   </header>
@@ -44,6 +45,9 @@
   <script src="Core/js/i18n.js"></script>
   <script src="Core/js/locales.ru.js"></script>
   <script src="Core/js/db.js"></script>
+  <script src="Core/js/folders.js"></script>
+  <script src="Core/js/exporter.js"></script>
+  <script src="Core/js/ui.js"></script>
   <script src="Hub/js/manifest.js"></script>
   <script src="Hub/js/hub.js"></script>
 </body>

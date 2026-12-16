@@ -1,0 +1,209 @@
+/* Chips (папки) */
+.sw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sw-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.88rem;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.sw-chip:hover { background: var(--border); }
+
+.sw-chip.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.sw-chip-add {
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.sw-chip-add:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+/* Select / Input / Textarea */
+.sw-select {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.sw-input, .sw-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  transition: border-color 0.15s;
+}
+
+.sw-input:focus, .sw-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.sw-textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+/* Empty */
+.sw-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* List */
+.sw-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sw-list-item {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sw-list-item:hover { border-color: var(--accent); }
+
+.sw-list-item.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Toast */
+.sw-toast-host {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.sw-toast {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-md);
+  font-size: 0.9rem;
+  animation: sw-toast-in 0.2s ease-out;
+}
+
+.sw-toast-success { border-left-color: var(--success); }
+.sw-toast-error { border-left-color: var(--danger); }
+
+.sw-toast-out { opacity: 0; transform: translateY(10px); transition: all 0.3s; }
+
+@keyframes sw-toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal */
+.sw-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+  animation: sw-fade-in 0.15s;
+}
+
+.sw-modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-width: 320px;
+  max-width: 500px;
+  width: calc(100% - 40px);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+.sw-modal-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.sw-modal-body { margin-bottom: 16px; }
+
+.sw-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@keyframes sw-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Menu */
+.sw-menu {
+  position: fixed;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: 4px;
+  min-width: 160px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+}
+
+.sw-menu-item {
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.sw-menu-item:hover { background: var(--surface-2); }
+.sw-menu-item.danger { color: var(--danger); }
+.sw-menu-item.danger:hover { background: rgba(224, 49, 49, 0.12); }
+
+/* Danger button */
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-danger:hover { background: var(--danger-hover); }
