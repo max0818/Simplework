@@ -148,5 +148,21 @@
     'random.err_range': 'Минимум должен быть не больше максимума',
     'random.err_empty_roulette': 'Сначала добавьте хотя бы один вариант',
     'random.err_not_number': 'Введите число',
+
+	// CalcConst
+    'calc.new': '+ Новая программа',
+    'calc.title_placeholder': 'Название программы',
+    'calc.block.assign': '= Переменная',
+    'calc.block.show': '▸ Показать',
+    'calc.block.name_placeholder': 'имя',
+    'calc.block.expr_placeholder': 'выражение, напр. 2 + 3',
+    'calc.add_assign': '+ Переменная',
+    'calc.add_show': '+ Показать',
+    'calc.empty_editor': 'Выберите программу слева или создайте новую',
+    'calc.empty_list': 'Программ пока нет',
+    'calc.delete_confirm': 'Удалить программу «{name}»?',
+    'calc.untitled': '(без названия)',
+    'calc.no_blocks': 'Пока нет блоков. Нажмите «+ Переменная» или «+ Показать».',
+    'calc.blocks_count': '{n} {word}',
   });
 })();

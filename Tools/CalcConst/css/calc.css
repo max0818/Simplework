@@ -1,0 +1,213 @@
+.calc-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.calc-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.calc-toolbar { display: flex; }
+.calc-toolbar .btn { width: 100%; }
+
+.calc-editor {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 400px;
+  position: sticky;
+  top: 76px;
+}
+
+.calc-editor-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 60px 20px;
+  line-height: 1.5;
+}
+
+.calc-editor-title {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.calc-editor-title:focus { outline: none; border-bottom-color: var(--accent); }
+
+.calc-editor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+/* ===== Карточка программы в sidebar ===== */
+.calc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calc-card-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-card-caption {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ===== Список блоков ===== */
+.calc-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+
+.calc-blocks-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 20px 16px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  border-left: none;
+}
+
+.calc-block {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.calc-block-type {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+  flex: 0 0 auto;
+}
+
+.calc-block-fields {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.calc-block-name {
+  width: 100px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.calc-block-name:focus { outline: none; border-color: var(--accent); }
+
+.calc-block-eq {
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.calc-block-expr {
+  flex: 1;
+  min-width: 100px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.calc-block-expr:focus { outline: none; border-color: var(--accent); }
+
+.calc-block-btn {
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.calc-block-btn[disabled] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.calc-block-result {
+  flex: 0 0 100%;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  padding: 4px 8px 0 8px;
+  min-height: 0;
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.calc-block-result.error {
+  color: var(--danger);
+}
+
+.calc-block-result:empty {
+  display: none;
+}
+
+/* ===== Кнопки добавления блока ===== */
+.calc-add-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* ===== Нижние действия ===== */
+.calc-editor-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
