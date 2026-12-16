@@ -1,0 +1,297 @@
+.rainbow-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.rainbow-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.rainbow-toolbar { display: flex; }
+.rainbow-toolbar .btn { width: 100%; }
+
+.rainbow-editor {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 400px;
+  position: sticky;
+  top: 76px;
+}
+
+.rainbow-editor-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 60px 20px;
+  line-height: 1.5;
+}
+
+.rainbow-editor-title {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.rainbow-editor-title:focus { outline: none; border-bottom-color: var(--accent); }
+
+.rainbow-editor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+/* ===== Карточка в sidebar ===== */
+.rainbow-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rainbow-card-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rainbow-card-preview-color {
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.rainbow-card-preview-palette {
+  display: flex;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.rainbow-card-preview-palette > div {
+  flex: 1;
+  height: 100%;
+}
+
+/* ===== Превью цвета в редакторе ===== */
+.rainbow-color-preview {
+  height: 120px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rainbow-color-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.rainbow-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rainbow-field label {
+  flex: 0 0 50px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.rainbow-field input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+
+.rainbow-field input:focus { outline: none; border-color: var(--accent); }
+
+.rainbow-field input.invalid {
+  border-color: var(--danger);
+}
+
+/* ===== Кнопки действий с цветом ===== */
+.rainbow-color-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* ===== Палитра: полоса-превью ===== */
+.rainbow-palette-strip {
+  display: flex;
+  height: 70px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rainbow-palette-strip > div {
+  flex: 1;
+  height: 100%;
+}
+
+.rainbow-palette-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+/* ===== Палитра: список цветов ===== */
+.rainbow-palette-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.rainbow-palette-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.rainbow-palette-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+
+.rainbow-palette-hex {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.rainbow-palette-hex:focus { outline: none; border-color: var(--accent); }
+
+.rainbow-palette-hex.invalid { border-color: var(--danger); }
+
+.rainbow-palette-del {
+  padding: 4px 8px;
+  font-size: 1rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.rainbow-palette-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* ===== Генератор палитры ===== */
+.rainbow-palette-generator {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  margin-bottom: 16px;
+}
+
+.rainbow-gen-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rainbow-gen-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.rainbow-gen-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rainbow-gen-field label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.rainbow-gen-field input,
+.rainbow-gen-field select {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: var(--mono);
+}
+
+.rainbow-gen-field select {
+  font-family: inherit;
+}
+
+.rainbow-gen-field input:focus,
+.rainbow-gen-field select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ===== Нижние действия ===== */
+.rainbow-editor-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
