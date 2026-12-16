@@ -7,37 +7,101 @@
   const FAV_ID = '__fav__';
 
   const state = {
-    items: [],
+    lists: [],
     folders: [],
     activeFolderId: '__all__',
     searchQuery: '',
     sortBy: 'updated_desc',
-    activeItemId: null
+    activeListId: null
   };
 
-  // ---------- LOAD ----------
+  // ---------- LOAD (с миграцией старого формата) ----------
   async function load() {
-    state.items = await SW.db.getAll(STORE);
+    const raw = await SW.db.getAll(STORE);
+    const migrated = [];
+    let changed = false;
+
+    for (const item of raw) {
+      if (item.status && !item.tasks) {
+        // Старый формат (плоская задача) → список из одной задачи
+        changed = true;
+        const now = Date.now();
+        migrated.push({
+          id: item.id,
+          folderId: item.folderId || null,
+          title: item.title || t('task.list_untitled'),
+          tasks: [{
+            id: SW.util.uuid(),
+            title: item.title || '',
+            note: item.note || '',
+            status: item.status,
+            pinned: !!item.pinned,
+            createdAt: item.createdAt || now,
+            updatedAt: item.updatedAt || now
+          }],
+          createdAt: item.createdAt || now,
+          updatedAt: item.updatedAt || now
+        });
+      } else {
+        if (!Array.isArray(item.tasks)) { item.tasks = []; changed = true; }
+        migrated.push(item);
+      }
+    }
+
+    if (changed) await SW.db.bulkPut(STORE, migrated);
+
+    state.lists = migrated;
     state.folders = await SW.folders.list(TOOL);
   }
 
-  // ---------- VIEW ----------
-  function visibleItems() {
-    let list = state.items.slice();
+  // ---------- HELPERS ----------
+  function getActiveList() {
+    if (!state.activeListId) return null;
+    return state.lists.find(l => l.id === state.activeListId) || null;
+  }
 
-    if (state.activeFolderId === FAV_ID) {
-      list = list.filter(i => i.pinned);
-    } else if (state.activeFolderId === '__nofolder__') {
-      list = list.filter(i => !i.folderId);
-    } else if (state.activeFolderId !== '__all__') {
-      list = list.filter(i => i.folderId === state.activeFolderId);
+  function statsOf(list) {
+    const total = list.tasks.length;
+    const done = list.tasks.filter(x => x.status === 'done').length;
+    const fav = list.tasks.filter(x => x.pinned).length;
+    return { total, done, fav };
+  }
+
+  function allFavTasks() {
+    const out = [];
+    for (const list of state.lists) {
+      for (const task of list.tasks) {
+        if (task.pinned) out.push({ task, list });
+      }
+    }
+    return out;
+  }
+
+  function pluralTasks(n) {
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return 'задача';
+    if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return 'задачи';
+    return 'задач';
+  }
+
+  // ---------- VIEW: списки задач ----------
+  function visibleLists() {
+    let list = state.lists.slice();
+
+    if (state.activeFolderId === '__nofolder__') {
+      list = list.filter(l => !l.folderId);
+    } else if (state.activeFolderId !== '__all__' && state.activeFolderId !== FAV_ID) {
+      list = list.filter(l => l.folderId === state.activeFolderId);
     }
 
     const q = state.searchQuery.trim().toLowerCase();
     if (q) {
-      list = list.filter(i => {
-        if (i.title && i.title.toLowerCase().includes(q)) return true;
-        if (i.note && i.note.toLowerCase().includes(q)) return true;
+      list = list.filter(l => {
+        if (l.title && l.title.toLowerCase().includes(q)) return true;
+        if (l.tasks.some(task =>
+          (task.title && task.title.toLowerCase().includes(q)) ||
+          (task.note && task.note.toLowerCase().includes(q))
+        )) return true;
         return false;
       });
     }
@@ -48,38 +112,54 @@
       title_asc:    (a, b) => (a.title || '').localeCompare(b.title || ''),
       title_desc:   (a, b) => (b.title || '').localeCompare(a.title || '')
     };
-    const cmp = cmps[state.sortBy] || cmps.updated_desc;
+    return list.sort(cmps[state.sortBy] || cmps.updated_desc);
+  }
 
-    list.sort((a, b) => {
-      // "делающиеся" сверху, готовые снизу
-      if (a.status !== b.status) return a.status === 'doing' ? -1 : 1;
-      // затем закреплённые
-      if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
-      return cmp(a, b);
-    });
-    return list;
+  // ---------- VIEW: избранные задачи ----------
+  function visibleFavTasks() {
+    let list = allFavTasks();
+
+    const q = state.searchQuery.trim().toLowerCase();
+    if (q) {
+      list = list.filter(({ task }) => {
+        if (task.title && task.title.toLowerCase().includes(q)) return true;
+        if (task.note && task.note.toLowerCase().includes(q)) return true;
+        return false;
+      });
+    }
+
+    const cmps = {
+      updated_desc: (a, b) => (b.task.updatedAt || 0) - (a.task.updatedAt || 0),
+      updated_asc:  (a, b) => (a.task.updatedAt || 0) - (b.task.updatedAt || 0),
+      title_asc:    (a, b) => (a.task.title || '').localeCompare(b.task.title || ''),
+      title_desc:   (a, b) => (b.task.title || '').localeCompare(a.task.title || '')
+    };
+    return list.sort(cmps[state.sortBy] || cmps.updated_desc);
   }
 
   // ---------- RENDER: папки ----------
   function renderFolders() {
     const container = document.getElementById('folders-bar');
-    const favCount = state.items.filter(i => i.pinned).length;
-
+    const favCount = allFavTasks().length;
     const foldersWithCount = state.folders.map(f => ({
       ...f,
-      count: state.items.filter(i => i.folderId === f.id).length
+      count: state.lists.filter(l => l.folderId === f.id).length
     }));
 
     SW.ui.renderFolderBar({
       container,
       folders: foldersWithCount,
       activeFolderId: state.activeFolderId,
-      allCount: state.items.length,
-      noFolderCount: state.items.filter(i => !i.folderId).length,
+      allCount: state.lists.length,
+      noFolderCount: state.lists.filter(l => !l.folderId).length,
       virtualChips: [
         { id: FAV_ID, label: t('task.fav_folder'), count: favCount }
       ],
-      onSelect: (id) => { state.activeFolderId = id; renderList(); renderFolders(); },
+      onSelect: (id) => {
+        state.activeFolderId = id;
+        state.activeListId = null;
+        renderAll();
+      },
       onCreate: createFolder,
       onRename: renameFolder,
       onDelete: deleteFolder
@@ -90,40 +170,77 @@
   function renderList() {
     const container = document.getElementById('list');
     SW.ui.clear(container);
-    const items = visibleItems();
-    if (!items.length) {
+
+    if (state.activeFolderId === FAV_ID) {
+      renderFavList(container);
+    } else {
+      renderListsList(container);
+    }
+  }
+
+  function renderListsList(container) {
+    const lists = visibleLists();
+    if (!lists.length) {
       container.appendChild(SW.ui.el('div', { class: 'sw-empty', text: t('task.empty_list') }));
       return;
     }
-    items.forEach(item => {
-      const done = item.status === 'done';
+    lists.forEach(list => {
+      const st = statsOf(list);
       const card = SW.ui.el('div', {
-        class: 'sw-list-item task-item' + (done ? ' done' : '') + (item.id === state.activeItemId ? ' active' : '')
+        class: 'sw-list-item task-list-card' + (list.id === state.activeListId ? ' active' : '')
       });
 
-      const checkbox = SW.ui.el('button', {
-        class: 'task-checkbox',
-        title: t('task.status.' + item.status),
-        text: done ? '✓' : ''
-      });
-      checkbox.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleStatus(item);
-      });
+      const head = SW.ui.el('div', { class: 'task-list-head' });
+      if (st.fav > 0) head.appendChild(SW.ui.el('span', { class: 'task-list-fav', text: '⭐' + st.fav }));
+      head.appendChild(SW.ui.el('span', {
+        class: 'task-list-title',
+        text: list.title || t('task.list_untitled')
+      }));
+      card.appendChild(head);
 
-      const body = SW.ui.el('div', { class: 'task-item-body' });
-      const head = SW.ui.el('div', { class: 'task-item-head' });
-      if (item.pinned) head.appendChild(SW.ui.el('span', { class: 'task-item-pin', text: '📌' }));
-      head.appendChild(SW.ui.el('span', { class: 'task-item-title', text: item.title || '(без названия)' }));
-      body.appendChild(head);
-      if (item.note) body.appendChild(SW.ui.el('div', { class: 'task-item-note', text: item.note }));
+      card.appendChild(SW.ui.el('div', {
+        class: 'task-list-stats',
+        text: st.total + ' ' + pluralTasks(st.total) + ' · ' + st.done + ' ' + t('task.status.done').toLowerCase()
+      }));
 
-      card.appendChild(checkbox);
-      card.appendChild(body);
       card.addEventListener('click', () => {
-        state.activeItemId = item.id;
+        state.activeListId = list.id;
         renderList();
         renderEditor();
+      });
+      container.appendChild(card);
+    });
+  }
+
+  function renderFavList(container) {
+    const favs = visibleFavTasks();
+    if (!favs.length) {
+      container.appendChild(SW.ui.el('div', { class: 'sw-empty', text: t('task.fav_empty') }));
+      return;
+    }
+    favs.forEach(({ task, list }) => {
+      const done = task.status === 'done';
+      const card = SW.ui.el('div', { class: 'sw-list-item task-fav-card' });
+
+      const head = SW.ui.el('div', { class: 'task-fav-head' });
+      head.appendChild(SW.ui.el('span', {
+        class: 'task-fav-title' + (done ? ' done' : ''),
+        text: task.title || t('task.task_untitled')
+      }));
+      card.appendChild(head);
+
+      if (task.note) {
+        card.appendChild(SW.ui.el('div', { class: 'task-fav-note', text: task.note }));
+      }
+      card.appendChild(SW.ui.el('div', {
+        class: 'task-fav-source',
+        text: '📋 ' + (list.title || t('task.list_untitled'))
+      }));
+
+      card.addEventListener('click', () => {
+        state.activeListId = list.id;
+        state.activeFolderId = '__all__';
+        renderAll();
       });
       container.appendChild(card);
     });
@@ -145,88 +262,78 @@
     const container = document.getElementById('editor');
     SW.ui.clear(container);
 
-    const item = state.activeItemId ? state.items.find(i => i.id === state.activeItemId) : null;
-    if (!item) {
-      container.appendChild(SW.ui.el('div', { class: 'task-editor-empty', text: t('task.empty_editor') }));
+    if (state.activeFolderId === FAV_ID) {
+      container.appendChild(SW.ui.el('div', {
+        class: 'task-editor-empty',
+        text: t('task.fav_hint')
+      }));
       return;
     }
 
-    // Title
+    const list = getActiveList();
+    if (!list) {
+      container.appendChild(SW.ui.el('div', {
+        class: 'task-editor-empty',
+        text: t('task.empty_editor')
+      }));
+      return;
+    }
+
+    // Название списка
     const titleInput = SW.ui.el('input', {
-      class: 'task-editor-title', type: 'text', placeholder: t('task.title_placeholder')
+      class: 'task-editor-title',
+      type: 'text',
+      placeholder: t('task.list_placeholder')
     });
-    titleInput.value = item.title || '';
-    titleInput.addEventListener('input', () => { item.title = titleInput.value; scheduleSave(item); });
+    titleInput.value = list.title || '';
+    titleInput.addEventListener('input', () => {
+      list.title = titleInput.value;
+      scheduleSaveList(list);
+    });
 
-    // Meta
+    // Папка
     const meta = SW.ui.el('div', { class: 'task-editor-meta' });
-
-    // Status select
-    const statusSel = SW.ui.el('select', { class: 'task-status-select' });
-    statusSel.appendChild(SW.ui.el('option', { value: 'doing', text: t('task.status.doing') }));
-    statusSel.appendChild(SW.ui.el('option', { value: 'done',  text: t('task.status.done')  }));
-    statusSel.value = item.status || 'doing';
-    statusSel.addEventListener('change', () => {
-      item.status = statusSel.value;
-      scheduleSave(item);
-      renderList();
-    });
-
-    // Pin
-    const pinBtn = SW.ui.el('button', {
-      class: 'btn btn-ghost',
-      text: item.pinned ? t('task.unpin') : t('task.pin')
-    });
-    pinBtn.addEventListener('click', () => {
-      item.pinned = !item.pinned;
-      scheduleSave(item);
-      renderList();
-      renderFolders();
-      renderEditor();
-    });
-
-    // Folder
     const folderSel = SW.ui.el('select', { class: 'sw-select' });
     folderSel.appendChild(SW.ui.el('option', { value: '', text: t('folders.nofolder') }));
     state.folders.forEach(f => {
       const opt = SW.ui.el('option', { value: f.id, text: f.name });
-      if (item.folderId === f.id) opt.selected = true;
+      if (list.folderId === f.id) opt.selected = true;
       folderSel.appendChild(opt);
     });
     folderSel.addEventListener('change', () => {
-      item.folderId = folderSel.value || null;
-      scheduleSave(item);
+      list.folderId = folderSel.value || null;
+      scheduleSaveList(list);
       renderFolders();
       renderList();
     });
-
-    meta.appendChild(statusSel);
-    meta.appendChild(pinBtn);
     meta.appendChild(folderSel);
 
-    // Note
-    const noteArea = SW.ui.el('textarea', {
-      class: 'task-editor-note', placeholder: t('task.note_placeholder')
-    });
-    noteArea.value = item.note || '';
-    noteArea.addEventListener('input', () => { item.note = noteArea.value; scheduleSave(item); });
+    // Задачи внутри
+    const tasksHost = SW.ui.el('div', { class: 'task-tasks-host' });
+    renderTasksInList(tasksHost, list);
 
-    // Actions
+    // Кнопка добавить задачу
+    const addTaskBtn = SW.ui.el('button', { class: 'btn btn-primary', text: t('task.add_task') });
+    addTaskBtn.addEventListener('click', () => addTaskToList(list));
+
+    // Экспорт/удалить список
     const actions = SW.ui.el('div', { class: 'task-editor-actions' });
 
     const exportBtn = SW.ui.el('button', { class: 'btn btn-ghost', text: '📤 ' + t('common.export') });
     exportBtn.addEventListener('click', () => {
-      const folder = item.folderId ? state.folders.find(f => f.id === item.folderId) : null;
-      SW.exporter.exportItem(TOOL, item, folder ? folder.name : null);
+      const folder = list.folderId ? state.folders.find(f => f.id === list.folderId) : null;
+      SW.exporter.exportItem(TOOL, list, folder ? folder.name : null);
     });
 
-    const delBtn = SW.ui.el('button', { class: 'btn btn-danger', text: t('common.delete') });
+    const delBtn = SW.ui.el('button', { class: 'btn btn-danger', text: '🗑 ' + t('common.delete') });
     delBtn.addEventListener('click', async () => {
-      const ok = await SW.ui.confirm(t('task.delete_confirm'));
+      const ok = await SW.ui.confirm(t('task.delete_list_confirm', {
+        name: list.title || t('task.list_untitled')
+      }));
       if (!ok) return;
-      await SW.db.delete(STORE, item.id);
-      state.items = state.items.filter(i => i.id !== item.id);
-      state.activeItemId = null;
+      await SW.db.delete(STORE, list.id);
+      state.lists = state.lists.filter(l => l.id !== list.id);
+      state.activeListId = null;
       renderAll();
       SW.ui.toast('Удалено', 'success');
     });
@@ -236,47 +343,153 @@
 
     container.appendChild(titleInput);
     container.appendChild(meta);
-    container.appendChild(noteArea);
+    container.appendChild(tasksHost);
+    container.appendChild(addTaskBtn);
     container.appendChild(actions);
   }
 
-  // ---------- AUTOSAVE ----------
-  const persist = SW.util.debounce(async (item) => {
-    item.updatedAt = Date.now();
-    await SW.db.put(STORE, item);
-    renderList();
-    renderFolders();
-  }, 400);
+  // ---------- RENDER: задачи внутри редактора ----------
+  function renderTasksInList(host, list) {
+    SW.ui.clear(host);
 
-  function scheduleSave(item) { persist(item); }
+    if (!list.tasks.length) {
+      host.appendChild(SW.ui.el('div', { class: 'task-tasks-empty', text: t('task.empty_tasks') }));
+      return;
+    }
 
-  // ---------- ACTIONS ----------
-  async function toggleStatus(item) {
-    item.status = item.status === 'done' ? 'doing' : 'done';
-    item.updatedAt = Date.now();
-    await SW.db.put(STORE, item);
-    renderList();
-    renderFolders();
-    if (state.activeItemId === item.id) renderEditor();
+    const sorted = list.tasks.slice().sort((a, b) => {
+      if (a.status !== b.status) return a.status === 'doing' ? -1 : 1;
+      if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+
+    sorted.forEach(task => host.appendChild(renderTaskRow(list, task, host)));
   }
 
-  async function createItem() {
-    const folderId = (state.activeFolderId === '__all__' || state.activeFolderId === '__nofolder__' || state.activeFolderId === FAV_ID)
+  function renderTaskRow(list, task, host) {
+    const row = SW.ui.el('div', {
+      class: 'task-row' + (task.status === 'done' ? ' done' : '')
+    });
+
+    const line = SW.ui.el('div', { class: 'task-row-line' });
+
+    // Чекбокс
+    const cb = SW.ui.el('button', {
+      class: 'task-checkbox',
+      title: t('task.status.' + task.status),
+      text: task.status === 'done' ? '✓' : ''
+    });
+    cb.addEventListener('click', () => {
+      task.status = task.status === 'done' ? 'doing' : 'done';
+      task.updatedAt = Date.now();
+      scheduleSaveList(list);
+      renderTasksInList(host, list);
+    });
+
+    // Input названия
+    const titleInput = SW.ui.el('input', {
+      class: 'task-row-title',
+      type: 'text',
+      placeholder: t('task.task_placeholder')
+    });
+    titleInput.value = task.title || '';
+    titleInput.addEventListener('input', () => {
+      task.title = titleInput.value;
+      task.updatedAt = Date.now();
+      scheduleSaveList(list);
+    });
+
+    // Pin
+    const pinBtn = SW.ui.el('button', {
+      class: 'btn btn-ghost task-row-pin',
+      text: task.pinned ? '⭐' : '☆',
+      title: task.pinned ? t('task.unpin') : t('task.pin')
+    });
+    pinBtn.addEventListener('click', () => {
+      task.pinned = !task.pinned;
+      task.updatedAt = Date.now();
+      scheduleSaveList(list);
+      renderFolders();
+      renderList();
+      renderEditor();
+    });
+
+    // Удалить задачу
+    const delBtn = SW.ui.el('button', {
+      class: 'btn btn-ghost task-row-del',
+      text: '🗑',
+      title: t('common.delete')
+    });
+    delBtn.addEventListener('click', async () => {
+      const ok = await SW.ui.confirm(t('task.delete_task_confirm', {
+        name: task.title || t('task.task_untitled')
+      }));
+      if (!ok) return;
+      list.tasks = list.tasks.filter(x => x.id !== task.id);
+      list.updatedAt = Date.now();
+      await SW.db.put(STORE, list);
+      renderAll();
+    });
+
+    line.appendChild(cb);
+    line.appendChild(titleInput);
+    line.appendChild(pinBtn);
+    line.appendChild(delBtn);
+
+    // Описание
+    const noteArea = SW.ui.el('textarea', {
+      class: 'task-row-note',
+      placeholder: t('task.note_placeholder'),
+      rows: 2
+    });
+    noteArea.value = task.note || '';
+    noteArea.addEventListener('input', () => {
+      task.note = noteArea.value;
+      task.updatedAt = Date.now();
+      scheduleSaveList(list);
+    });
+
+    row.appendChild(line);
+    row.appendChild(noteArea);
+    return row;
+  }
+
+  // ---------- AUTOSAVE ----------
+  const pending = new Map();
+
+  function scheduleSaveList(list) {
+    list.updatedAt = Date.now();
+    const prev = pending.get(list.id);
+    if (prev) clearTimeout(prev);
+    const timer = setTimeout(async () => {
+      pending.delete(list.id);
+      await SW.db.put(STORE, list);
+      renderList();
+      renderFolders();
+    }, 400);
+    pending.set(list.id, timer);
+  }
+
+  // ---------- ACTIONS ----------
+  async function createList() {
+    const folderId = (state.activeFolderId === '__all__'
+      || state.activeFolderId === '__nofolder__'
+      || state.activeFolderId === FAV_ID)
       ? null : state.activeFolderId;
+
     const now = Date.now();
-    const item = {
+    const list = {
       id: SW.util.uuid(),
       folderId,
       title: '',
-      note: '',
-      status: 'doing',
-      pinned: false,
+      tasks: [],
       createdAt: now,
       updatedAt: now
     };
-    await SW.db.put(STORE, item);
-    state.items.push(item);
-    state.activeItemId = item.id;
+    await SW.db.put(STORE, list);
+    state.lists.push(list);
+    state.activeListId = list.id;
+    if (state.activeFolderId === FAV_ID) state.activeFolderId = '__all__';
     renderAll();
     setTimeout(() => {
       const inp = document.querySelector('.task-editor-title');
@@ -284,8 +497,33 @@
     }, 0);
   }
 
+  async function addTaskToList(list) {
+    const now = Date.now();
+    const task = {
+      id: SW.util.uuid(),
+      title: '',
+      note: '',
+      status: 'doing',
+      pinned: false,
+      createdAt: now,
+      updatedAt: now
+    };
+    list.tasks.push(task);
+    list.updatedAt = now;
+    await SW.db.put(STORE, list);
+    renderEditor();
+    renderList();
+    setTimeout(() => {
+      const inputs = document.querySelectorAll('.task-row-title');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    }, 0);
+  }
+
+  // ---------- папки ----------
   async function createFolder() {
-    const input = SW.ui.el('input', { class: 'sw-input', type: 'text', placeholder: t('folders.name_placeholder') });
+    const input = SW.ui.el('input', {
+      class: 'sw-input', type: 'text', placeholder: t('folders.name_placeholder')
+    });
     const res = await SW.ui.modal({
       title: t('folders.new'),
       content: input,
@@ -326,7 +564,7 @@
     if (!ok) return;
     await SW.folders.remove(folder.id, STORE);
     state.folders = state.folders.filter(f => f.id !== folder.id);
-    state.items = await SW.db.getAll(STORE);
+    await load();
     if (state.activeFolderId === folder.id) state.activeFolderId = '__all__';
     renderAll();
   }
@@ -373,7 +611,7 @@
         } else if (data.scope === 'item' && data.tool === TOOL) {
           const item = await SW.exporter.applyItemImport(TOOL, data);
           await load();
-          state.activeItemId = item.id;
+          state.activeListId = item.id;
           renderAll();
           SW.ui.toast(t('import.done_single'), 'success');
           return;
@@ -406,7 +644,8 @@
   async function init() {
     await load();
 
-    document.getElementById('btn-new').addEventListener('click', createItem);
+    document.getElementById('btn-new').textContent = t('task.new');
+    document.getElementById('btn-new').addEventListener('click', createList);
     document.getElementById('btn-export-tool').addEventListener('click', () => {
       SW.exporter.exportTool(TOOL).catch(e => SW.ui.toast('Ошибка экспорта: ' + e.message, 'error'));
     });

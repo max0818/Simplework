@@ -36,6 +36,7 @@
   color: var(--text-muted);
   text-align: center;
   padding: 60px 20px;
+  line-height: 1.5;
 }
 
 .task-editor-title {
@@ -60,77 +61,35 @@
   align-items: center;
 }
 
-.task-editor-note {
-  width: 100%;
-  min-height: 160px;
-  resize: vertical;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-  background: var(--surface);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.task-editor-note:focus { outline: none; border-color: var(--accent); }
-
 .task-editor-actions {
   display: flex;
   gap: 8px;
   justify-content: flex-end;
-  margin-top: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
 }
 
-/* Пункт в списке */
-.task-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.task-checkbox {
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  background: transparent;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 2px;
-  font-size: 0.8rem;
-  color: var(--accent-text);
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-
-.task-checkbox:hover { border-color: var(--accent); }
-
-.task-item.done .task-checkbox {
-  background: var(--success);
-  border-color: var(--success);
-}
-
-.task-item-body {
-  flex: 1;
-  min-width: 0;
+/* ===== Карточка списка в sidebar ===== */
+.task-list-card {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
-.task-item-head {
+.task-list-head {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.task-item-pin { font-size: 0.85rem; }
+.task-list-fav {
+  font-size: 0.8rem;
+  color: var(--warning);
+  white-space: nowrap;
+}
 
-.task-item-title {
+.task-list-title {
   font-weight: 600;
   font-size: 0.95rem;
   overflow: hidden;
@@ -139,14 +98,37 @@
   flex: 1;
 }
 
-.task-item.done .task-item-title {
+.task-list-stats {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ===== Карточка избранной задачи в fav-режиме ===== */
+.task-fav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-fav-head { display: flex; align-items: center; gap: 6px; }
+
+.task-fav-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.task-fav-title.done {
   text-decoration: line-through;
   color: var(--text-muted);
   font-weight: 500;
 }
 
-.task-item-note {
-  font-size: 0.85rem;
+.task-fav-note {
+  font-size: 0.82rem;
   color: var(--text-muted);
   overflow: hidden;
   display: -webkit-box;
@@ -155,12 +137,115 @@
   line-height: 1.35;
 }
 
-/* Статус-селект */
-.task-status-select {
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font-size: 0.9rem;
+.task-fav-source {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  opacity: 0.8;
 }
+
+/* ===== Блоки задач внутри редактора списка ===== */
+.task-tasks-host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.task-tasks-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 16px 0;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.task-row {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.task-row.done {
+  opacity: 0.75;
+}
+
+.task-row-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-checkbox {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.task-checkbox:hover { border-color: var(--accent); }
+
+.task-row.done .task-checkbox {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.task-row-title {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.task-row-title:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.task-row.done .task-row-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-row-pin,
+.task-row-del {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.task-row-note {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 42px;
+}
+
+.task-row-note:focus { outline: none; border-color: var(--accent); }
