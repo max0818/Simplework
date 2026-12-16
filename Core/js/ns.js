@@ -1,0 +1,1 @@
+window.SW = window.SW || {};

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Заметки — Simplework</title>
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('sw.settings') || '{}');
+        var mode = s.theme || 'auto';
+        var resolved = mode === 'auto'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : mode;
+        document.documentElement.setAttribute('data-theme', resolved);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../Core/css/base.css">
+  <link rel="stylesheet" href="../../Core/css/tool.css">
+</head>
+<body data-tool="note">
+  <header class="tool-header">
+    <a class="tool-back" href="../../index.html">← Хаб</a>
+    <h1 class="tool-title">📝 Заметки</h1>
+    <div class="tool-actions">
+      <button class="btn btn-ghost theme-toggle">🎨</button>
+    </div>
+  </header>
+  <main class="tool-main">
+    <p class="tool-empty">Скоро здесь будет интерфейс инструмента.</p>
+  </main>
+
+  <script src="../../Core/js/ns.js"></script>
+  <script src="../../Core/js/util.js"></script>
+  <script src="../../Core/js/settings.js"></script>
+  <script src="../../Core/js/theme.js"></script>
+  <script src="../../Core/js/i18n.js"></script>
+  <script src="../../Core/js/locales.ru.js"></script>
+  <script src="../../Core/js/db.js"></script>
+  <script src="../../Core/js/tool-init.js"></script>
+</body>
+</html>

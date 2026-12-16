@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simplework</title>
+  <script>
+    // Ранний анти-FOUC: применяем тему до первой отрисовки
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('sw.settings') || '{}');
+        var mode = s.theme || 'auto';
+        var resolved = mode;
+        if (mode === 'auto') {
+          resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="Core/css/base.css">
+  <link rel="stylesheet" href="Core/css/tool.css">
+  <link rel="stylesheet" href="Hub/css/hub.css">
+</head>
+<body>
+  <header class="hub-header">
+    <div class="hub-brand">
+      <h1 class="hub-title" id="hub-title">Simplework</h1>
+      <p class="hub-subtitle" id="hub-subtitle">Набор простых инструментов</p>
+    </div>
+    <div class="hub-actions">
+      <button id="hub-theme-btn" class="btn btn-ghost">🎨</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="hub-cards" class="hub-cards"></div>
+  </main>
+
+  <script src="Core/js/ns.js"></script>
+  <script src="Core/js/util.js"></script>
+  <script src="Core/js/settings.js"></script>
+  <script src="Core/js/theme.js"></script>
+  <script src="Core/js/i18n.js"></script>
+  <script src="Core/js/locales.ru.js"></script>
+  <script src="Core/js/db.js"></script>
+  <script src="Hub/js/manifest.js"></script>
+  <script src="Hub/js/hub.js"></script>
+</body>
+</html>
