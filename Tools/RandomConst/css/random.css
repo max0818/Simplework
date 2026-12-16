@@ -1,0 +1,272 @@
+.random-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.random-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.random-toolbar { display: flex; }
+.random-toolbar .btn { width: 100%; }
+
+.random-editor {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 400px;
+  position: sticky;
+  top: 76px;
+}
+
+.random-editor-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 60px 20px;
+  line-height: 1.5;
+}
+
+.random-editor-title {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.random-editor-title:focus { outline: none; border-bottom-color: var(--accent); }
+
+.random-editor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+/* ===== Карточка генератора в sidebar ===== */
+.random-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.random-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.random-card-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.random-card-caption {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ===== Блок результата ===== */
+.random-result-box {
+  text-align: center;
+  padding: 28px 16px;
+  margin-bottom: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.random-result-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.random-result-value {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+  word-break: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.random-result-value.string {
+  font-size: 1.8rem;
+  font-family: var(--mono);
+}
+
+/* ===== Кнопка "Крутить" ===== */
+.random-roll-btn {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-text);
+  margin-bottom: 20px;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.random-roll-btn:hover { background: var(--accent-hover); }
+.random-roll-btn:active { transform: scale(0.98); }
+
+/* ===== Параметры: range ===== */
+.random-range-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.random-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.random-field label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.random-num-input {
+  width: 120px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.random-num-input:focus { outline: none; border-color: var(--accent); }
+
+.random-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.random-checkbox input {
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+/* ===== Параметры: roulette ===== */
+.random-roulette-host {
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.random-roulette-title {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.random-roulette-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.random-roulette-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.random-roulette-input {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.random-roulette-input:focus { outline: none; border-color: var(--accent); }
+
+.random-roulette-del {
+  padding: 4px 8px;
+  font-size: 1rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.random-roulette-add {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.random-roulette-add input {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.random-roulette-add input:focus { outline: none; border-color: var(--accent); }
+
+.random-roulette-empty {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 12px;
+}
+
+/* ===== Нижние действия ===== */
+.random-editor-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
