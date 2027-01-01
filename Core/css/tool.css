@@ -1,3 +1,7 @@
+:root {
+  --tool-header-h: 64px;
+}
+
 .tool-header {
   display: flex;
   align-items: center;
@@ -8,19 +12,27 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  min-height: var(--tool-header-h);
+  flex-wrap: wrap;
+  box-sizing: border-box;
 }
 
 .tool-title {
   font-size: 1.1rem;
   font-weight: 600;
   margin: 0;
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tool-actions {
   display: flex;
   gap: 8px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .tool-back {

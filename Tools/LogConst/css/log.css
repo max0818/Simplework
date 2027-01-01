@@ -13,8 +13,8 @@
   flex-direction: column;
   gap: 10px;
   position: sticky;
-  top: 76px;
-  max-height: calc(100vh - 96px);
+  top: calc(var(--tool-header-h) + 8px);
+  max-height: calc(100vh - var(--tool-header-h) - 24px);
   overflow-y: auto;
   padding-right: 4px;
 }
@@ -29,7 +29,7 @@
   padding: 20px;
   min-height: 400px;
   position: sticky;
-  top: 76px;
+  top: calc(var(--tool-header-h) + 8px);
 }
 
 .log-editor-empty {

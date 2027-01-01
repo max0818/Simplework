@@ -2,6 +2,15 @@
   const SW = window.SW;
   const t = SW.i18n.t;
 
+  function syncHeaderHeight() {
+    const header = document.querySelector('.tool-header');
+    if (!header) return;
+    const h = Math.round(header.getBoundingClientRect().height);
+    if (h > 0) {
+      document.documentElement.style.setProperty('--tool-header-h', h + 'px');
+    }
+  }
+
   function init() {
     SW.theme.apply();
     SW.i18n.setLang(SW.settings.get().lang);
@@ -24,6 +33,15 @@
     }
 
     SW.db.open().catch(e => console.warn('DB open failed', e));
+
+    // Sticky-шапка: держим CSS-переменную в актуальном состоянии
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
+    const header = document.querySelector('.tool-header');
+    if (header && window.ResizeObserver) {
+      const ro = new ResizeObserver(syncHeaderHeight);
+      ro.observe(header);
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);
